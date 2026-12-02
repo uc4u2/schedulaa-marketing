@@ -2,6 +2,90 @@
 // Each post can be rendered by BlogPostPage via slug.
 const blogPosts = [
   {
+    slug: "stephanie-hanson-therapy-website",
+    title: "A calmer online place to begin: Stephanie Hanson Therapy",
+    seoTitle: "Stephanie Hanson Therapy website customer story | Schedulaa",
+    h1: "How Stephanie Hanson Therapy created a clearer online place to begin",
+    description:
+      "A Schedulaa customer story about building a thoughtful psychotherapy website with clear service information, a familiar booking handoff, and content that Stephanie can continue to own.",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    author: "Schedulaa team",
+    category: "Customer stories",
+    tags: [
+      "therapist website",
+      "psychotherapy website",
+      "online booking",
+      "website builder",
+      "customer story",
+    ],
+    heroOverline: "Customer story",
+    articleSchema: true,
+    faqSchema: true,
+    sections: [
+      {
+        heading: "The brief: make the first step feel clear",
+        paragraphs: [
+          "Stephanie Hanson is a Registered Social Worker offering online psychotherapy for teens and adults across Ontario. Her website needed to feel calm and credible while giving prospective clients the practical information they need before reaching out.",
+          "That meant making room for Stephanie's approach, areas of support, session choices, fees, insurance information, privacy guidance, credentials, and answers to common questions—without turning the site into a dense checklist.",
+        ],
+      },
+      {
+        heading: "A website built around the client journey",
+        paragraphs: [
+          "The finished site gives visitors a simple path: understand Stephanie's approach, see what they might talk about, review session options and fees, and choose whether they are ready to book a complimentary consultation.",
+          "Content is organised into focused pages so important details are easy to find. The visual system uses editorial typography, soft natural colour, and supportive imagery that match the thoughtful tone of the practice.",
+        ],
+        summaryPoints: [
+          "A clear homepage introduction and consultation call to action",
+          "Dedicated pages for working together, support areas, sessions, fees, and frequently asked questions",
+          "Professional credentials, education, privacy, insurance, and cancellation information in plain language",
+          "Responsive layouts designed to stay readable on phones as well as larger screens",
+        ],
+      },
+      {
+        heading: "Keeping booking familiar",
+        paragraphs: [
+          "Stephanie already had an established appointment system, so the website keeps that flow in place. Visitors can move from the website into the existing booking experience when they are ready, rather than being asked to learn a new process.",
+          "This is an important part of a good service-business website: the public site should explain the service clearly, while the booking system continues to handle appointment availability and scheduling.",
+        ],
+      },
+      {
+        heading: "Built to keep evolving",
+        paragraphs: [
+          "A practice website is not a one-time brochure. Stephanie can continue to refine page copy, add resources, publish blog posts, and update professional information as her work develops.",
+          "The site is currently available at its Schedulaa public address while the custom-domain connection is being prepared. Once the domain is connected, the same content and booking path will move with it.",
+        ],
+        links: [
+          {
+            label: "Visit Stephanie Hanson Therapy",
+            href: "https://app.schedulaa.com/toronto-psychology",
+          },
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        faq: [
+          {
+            question: "Did Stephanie need to replace her existing booking system?",
+            answer:
+              "No. The website connects visitors to Stephanie's established appointment flow, keeping scheduling familiar for the practice and its clients.",
+          },
+          {
+            question: "What information can a psychotherapy website make easier to find?",
+            answer:
+              "A well-structured site can make a therapist's approach, areas of support, credentials, session options, fees, privacy information, insurance guidance, and cancellation policy easier to understand before a first consultation.",
+          },
+          {
+            question: "Can a service business keep updating its website after launch?",
+            answer:
+              "Yes. Schedulaa websites are designed to support ongoing updates to pages, images, links, and published resources as the business changes.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "first-platform-your-own-ai-assistant-can-operate",
     title: "Your own AI assistant can operate your business software",
     seoTitle: "AI assistant for service businesses | Schedulaa",

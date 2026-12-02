@@ -3,7 +3,7 @@ import posts from '@/legacy-content/blog/posts';
 import { buildLocalizedPageMetadata, getLocalizedCanonicalUrl } from '@/lib/seo/pageMetadata';
 import YouTubeFacade from '@/components/shared/media/YouTubeFacade';
 import { getServerLocale } from '@/utils/serverLocale';
-import { DEFAULT_LOCALE, isSupportedLocale, withLocalePath } from '@/utils/locale';
+import { DEFAULT_LOCALE, isSupportedLocale, type AppLocale, withLocalePath } from '@/utils/locale';
 import { buildAppUrl, marketingReturnTo } from '@/utils/appLinks';
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
@@ -55,6 +55,22 @@ const CTA_COPY = {
 };
 
 type CtaTarget = 'booking' | 'website' | 'invoices' | 'workforce' | 'commerce' | 'payroll';
+
+function ArticleLink({ href, label, locale }: { href: string; label: string; locale: AppLocale }) {
+  if (/^https?:\/\//i.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary-500 underline">
+        {label}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href.startsWith('#') ? href : withLocalePath(href, locale)} className="text-primary-500 underline">
+      {label}
+    </Link>
+  );
+}
 
 function getBlogCtaTarget(post: any): { target: CtaTarget; href: string } {
   const primaryTopic = [post.slug, post.title, post.description, ...(post.tags || [])]
@@ -339,13 +355,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       {subsection.links?.length ? (
                         <div className="mt-3 flex flex-wrap gap-3">
                           {subsection.links.map((link) => (
-                            <Link
+                            <ArticleLink
                               key={`${link.href}-${link.label}`}
-                              href={link.href.startsWith('#') ? link.href : withLocalePath(link.href, locale)}
-                              className="text-primary-500 underline"
-                            >
-                              {link.label}
-                            </Link>
+                              href={link.href}
+                              label={link.label}
+                              locale={locale}
+                            />
                           ))}
                         </div>
                       ) : null}
@@ -394,13 +409,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {section.links?.length ? (
                 <div className="mt-5 flex flex-wrap gap-3">
                   {section.links.map((link: { label: string; href: string }) => (
-                    <Link
+                    <ArticleLink
                       key={`${link.href}-${link.label}`}
-                      href={link.href.startsWith('#') ? link.href : withLocalePath(link.href, locale)}
-                      className="text-primary-500 underline"
-                    >
-                      {link.label}
-                    </Link>
+                      href={link.href}
+                      label={link.label}
+                      locale={locale}
+                    />
                   ))}
                 </div>
               ) : null}
