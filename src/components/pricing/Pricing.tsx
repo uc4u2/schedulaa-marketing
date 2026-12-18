@@ -352,9 +352,9 @@ const Pricing = ({ locale: pageLocale }: { locale?: AppLocale }) => {
           </div>
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
             {experience.websiteSetupServices.items.map((service) => (
-              <article key={service.key} className="rounded-2xl border border-stroke-2 p-6 dark:border-stroke-7">
+              <article key={service.key} className="flex h-full flex-col rounded-2xl border border-stroke-2 p-6 dark:border-stroke-7">
                 <h3 className="text-heading-5">{service.name}</h3>
-                <p className="mt-2 text-heading-6">{service.price}</p>
+                <p className="mt-2 text-heading-6 font-bold text-secondary dark:text-accent">{service.price}</p>
                 <p className="mt-1 text-sm font-medium text-secondary/70 dark:text-accent/70">{service.priceNote}</p>
                 <p className="mt-4 text-sm leading-6 text-secondary/75 dark:text-accent/75">{service.bestFor}</p>
                 <p className="mt-4 text-sm leading-6 text-secondary/75 dark:text-accent/75">{service.description}</p>
@@ -365,19 +365,21 @@ const Pricing = ({ locale: pageLocale }: { locale?: AppLocale }) => {
                     </li>
                   ))}
                 </ul>
-                {service.key === 'basic' ? (
-                  <a href={basicSetupHref} className="btn btn-primary btn-md mt-6 block w-full text-center">
-                    {service.ctaLabel}
-                  </a>
-                ) : service.key === 'growth' ? (
-                  <Link href={growthSetupHref} className="btn btn-primary btn-md mt-6 block w-full text-center">
-                    {service.ctaLabel}
-                  </Link>
-                ) : (
-                  <Link href={premiumSetupHref} className="btn btn-primary btn-md mt-6 block w-full text-center">
-                    {service.ctaLabel}
-                  </Link>
-                )}
+                <div className="mt-auto pt-6">
+                  {service.key === 'basic' ? (
+                    <a href={basicSetupHref} className="btn btn-primary btn-md block w-full text-center">
+                      {service.ctaLabel}
+                    </a>
+                  ) : service.key === 'growth' ? (
+                    <Link href={growthSetupHref} className="btn btn-primary btn-md block w-full text-center">
+                      {service.ctaLabel}
+                    </Link>
+                  ) : (
+                    <Link href={premiumSetupHref} className="btn btn-primary btn-md block w-full text-center">
+                      {service.ctaLabel}
+                    </Link>
+                  )}
+                </div>
               </article>
             ))}
           </div>

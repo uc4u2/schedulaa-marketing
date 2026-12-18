@@ -390,7 +390,7 @@
             "Publish support",
             "1 revision round"
           ],
-          "ctaLabel": "Buy Basic Website Setup",
+          "ctaLabel": "Get Basic Setup",
           "ctaMode": "checkout"
         },
         {
@@ -410,7 +410,7 @@
             "Domain connection support",
             "2 revision rounds"
           ],
-          "ctaLabel": "Talk to Sales About Growth Setup",
+          "ctaLabel": "Discuss Growth Setup",
           "ctaMode": "contact"
         },
         {
@@ -428,7 +428,7 @@
             "Copy refinement support",
             "3 revision rounds"
           ],
-          "ctaLabel": "Talk to Sales About Premium Setup",
+          "ctaLabel": "Discuss Premium Setup",
           "ctaMode": "contact"
         }
       ]
