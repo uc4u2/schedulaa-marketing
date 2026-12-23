@@ -39,6 +39,9 @@ note until a real demonstration is implemented.
 | M09-A | `8657a735` | Shared placement logic and route A | Depends on the autoplay showcase and the original preview layout. It also contains the shared conditional for B. |
 | M09-B | `08be47db` | Route B | Depends on M09-A's shared conditional and autoplay showcase. |
 | M09-sizing | `d30e7a6f` | Stabilize tablet/mobile scene height | Depends on M04-autoplay styles; reverse before removing those styles. |
+| M04-payment | `62cd64b2` | Native payment scene | Used by B2; remove B2 before reverting. |
+| M09-B2 | `80879a68` | Five-workflow B2 Hero and scene styling | Depends on prior placement styles, layout and payment scene; B remains the default for its route. |
+| M10-preview | `995e07fa` | Features Hero reuse and content preview | Opt-in prop and separate route; existing public Features page remains the default. |
 
 The IDs describe checkpoint work only; no gallery replacement, production AI demo,
 product page, pricing claim, navigation, translation rollout or M05–M16
@@ -47,6 +50,12 @@ a working AI demonstration. Do not publish a paid-assistant claim before the
 separate Phase 1 enforcement is deployed and verified.
 
 ## Reversal and reapplication
+
+For this checkpoint, revert the optional Features preview with
+`git revert 995e07fa`. Remove B2, then its payment scene, with
+`git revert 80879a68 62cd64b2`; reapply in the opposite order. B2's Hero and
+workflow-specific colors share one preview commit; they are not independently
+reversible as commits. These sequences have not been separately rehearsed.
 
 For placement previews, remove B with `git revert 08be47db`. To remove both
 placements and the added shared implementation, reverse in order:
