@@ -29,8 +29,9 @@ note until a real demonstration is implemented.
 | M04 | `3cdd0cee` | Formatting, keyboard-accessible workflow controls | Depends on the preview route and M04 assets. |
 | M02 | `89bd58c5` | Hero preview contrast/alignment and compact mobile visual | Touches both Hero and M04 styles; reverse by path if retaining one side. |
 | M04 | `2ffa9643`, reverted by `1bd3f983` | Attempted explicit 404 for disabled previews | Removed after the production-style build showed the existing root middleware was not active. |
+| M04-C | `5181abae` | Independent animated Option C preview and its documentation | Adds only new files; revert this commit to remove C while preserving A, B and the Hero preview. |
 
-The IDs describe checkpoint work only; no gallery replacement, AI demo,
+The IDs describe checkpoint work only; no gallery replacement, production AI demo,
 product page, pricing claim, navigation, translation rollout or M05–M16
 production implementation has been completed. The CTA is a preview note, not
 a working AI demonstration. Do not publish a paid-assistant claim before the
@@ -38,15 +39,16 @@ separate Phase 1 enforcement is deployed and verified.
 
 ## Reversal and reapplication
 
-The code reversal was tested in `/tmp/schedulaa-marketing-ai-rollback-final` before the middleware attempt was reverted. On the present branch the middleware change and its revert cancel, so the equivalent reversal is:
+The original checkpoint code reversal was tested in `/tmp/schedulaa-marketing-ai-rollback-final` before the middleware attempt was reverted and Option C was added. On the present branch the middleware change and its revert cancel. To remove Option C and the earlier preview code, reverse them in this order:
 
 ```sh
-git revert --no-commit 89bd58c5 3cdd0cee e2d22a7c 8ccbafcb e1f64e3d
+git revert --no-commit 5181abae 89bd58c5 3cdd0cee e2d22a7c 8ccbafcb e1f64e3d
 git diff --cached --quiet marketing-before-ai-repositioning-20261223 -- . ':(exclude)docs/MARKETING_AI_REPOSITIONING_CHANGE_MANIFEST.md'
 ```
 
-The resulting code tree matched the verified baseline (the handoff document is
-intentionally retained). In the same isolated check,
+The earlier test matched the verified code baseline (the handoff document was
+intentionally retained); the expanded sequence including C still needs a full
+worktree rehearsal. In the same isolated check,
 reapplying only the M04 component and style paths preserved the original Hero,
 showcase and gallery. Reapply this checkpoint to the exact baseline with
 `git cherry-pick e1f64e3d 8ccbafcb e2d22a7c 3cdd0cee 89bd58c5` in order.
