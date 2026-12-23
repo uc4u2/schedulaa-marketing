@@ -6,6 +6,8 @@ The candidate integrates the selected English homepage, Features landing page an
 
 The cold-cache, fresh-browser run on the Premium preview ran 190 seconds with the pointer over the artwork: six complete 28-second cycles, no observed pause events, and a two-cycle real-time recording at `release-evidence/marketing-ai-20261223/premium-two-cycles-realtime.webm` under the workspace. A second 171-second run on the integrated homepage sampled the final success state in every one of six complete five-scene cycles. A small partial seventh cycle was not counted. Warm navigation, repeated and rapid tab selection, resize, offscreen return and a real headless browser tab switch passed separately. `tests/showcase/playback-policy.test.ts` guards against pointer-focus pausing and checks keyboard and environmental pause cases. This evidence does not substitute for a physical device or every browser's rendering behavior.
 
+Recorded Premium transition offsets in seconds began 0, 4.899, 10.963, 16.050, 22.609, 27.650, 33.204, 39.262, 44.319, 50.880, 55.984; the recording starts partway through the first AI scene. A separate fresh-load check without scrolling or refreshing observed AI → Website Builder at both 1440×900 and 390×844.
+
 ## Integration and independent rollback
 
 | Change | Local commit / rollback |
