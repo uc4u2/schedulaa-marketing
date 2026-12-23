@@ -30,6 +30,9 @@ note until a real demonstration is implemented.
 | M02 | `89bd58c5` | Hero preview contrast/alignment and compact mobile visual | Touches both Hero and M04 styles; reverse by path if retaining one side. |
 | M04 | `2ffa9643`, reverted by `1bd3f983` | Attempted explicit 404 for disabled previews | Removed after the production-style build showed the existing root middleware was not active. |
 | M04-C | `5181abae` | Independent animated Option C preview and its documentation | Adds only new files; revert this commit to remove C while preserving A, B and the Hero preview. |
+| M04-D | `68569412` | Muse-based Option D preview and source images | Depends on C styles; D2 and the homepage preview also reuse its CSS and images. Remove consumers before reverting. |
+| M04-D2 | `65f14268` | Approved inset showcase design preview | Depends on C and D styles; the homepage preview also imports D2 styles. |
+| M05-preview | `263b2685` | Gated full-homepage review fixture and guides investigation | Depends on the Hero preview and C/D/D2 preview styles. The real homepage remains unchanged. |
 
 The IDs describe checkpoint work only; no gallery replacement, production AI demo,
 product page, pricing claim, navigation, translation rollout or M05–M16
@@ -38,6 +41,14 @@ a working AI demonstration. Do not publish a paid-assistant claim before the
 separate Phase 1 enforcement is deployed and verified.
 
 ## Reversal and reapplication
+
+To remove only the full-homepage review fixture on a clean branch, use
+`git revert 263b2685`; reapply it with `git cherry-pick 263b2685`. Its files
+are separate from D2 and earlier previews. To remove all later prototypes,
+remove the homepage fixture first, then D2 (`65f14268`), then D (`68569412`)
+and their associated manifest entries before applying the older C instructions
+below. Reapply in dependency order. These later reversals are documented but
+have not been rehearsed in a separate worktree; do not assume they are tested.
 
 The original checkpoint code reversal was tested in `/tmp/schedulaa-marketing-ai-rollback-final` before the middleware attempt was reverted and Option C was added. On the present branch the middleware change and its revert cancel. To remove Option C and the earlier preview code, reverse them in this order:
 
