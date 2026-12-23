@@ -89,6 +89,8 @@ The historical release SHAs, deployment evidence, detailed page changes, and rol
 
 ## Current sitemap and indexing architecture
 
+- The English automation checklist is a substantive marketing resource registered at `/resources/automation-checklist`. The obsolete multi-location staffing path redirects to the equivalent multi-location operations article. The Client 360 export link resolves to the export section.
+- The dedicated `schedulaa-marketing-staging.onrender.com` host receives `X-Robots-Tag: noindex, nofollow` on application pages from `src/proxy.ts`; confirm this on the deployed host before using staging for review. Production canonical and locale policy are unchanged.
 - Marketing sitemap: `https://www.schedulaa.com/sitemap.xml`.
 - The marketing repository owns marketing-route generation and locale eligibility.
 - `src/lib/seo/localization.ts` enforces which locale routes may be indexed and advertised through hreflang.
