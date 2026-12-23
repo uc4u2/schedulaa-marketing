@@ -5,6 +5,12 @@ import PaymentScene from "./PaymentScene";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Scene = "assistant" | "website" | "booking" | "payments" | "team";
+// Total active time per scene, including the final result hold.
+const sceneTiming: Record<Scene, { total: number; story: number }> = {
+  assistant: { total: 5500, story: 4500 }, website: { total: 6000, story: 5000 },
+  booking: { total: 5000, story: 4000 }, payments: { total: 6500, story: 5500 },
+  team: { total: 5000, story: 4000 },
+};
 const scenes: {
   id: Scene;
   label: string;
@@ -320,7 +326,6 @@ export default function B2Showcase({ compact = false }: { compact?: boolean }) {
   const [paused, setPaused] = useState(false);
   const [run, setRun] = useState(0);
   const [focused, setFocused] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [touching, setTouching] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -352,7 +357,7 @@ export default function B2Showcase({ compact = false }: { compact?: boolean }) {
     }
     const observer = new IntersectionObserver(
       ([entry]) => { setVisible(entry.isIntersecting); if (entry.isIntersecting) { setSeen(true); } },
-      { threshold: 0.3 },
+      { threshold: 0.05 },
     );
     observer.observe(element);
     return () => observer.disconnect();
@@ -372,7 +377,7 @@ export default function B2Showcase({ compact = false }: { compact?: boolean }) {
     const element = progress.current;
     if (!element || reduced) {return undefined;}
     const animation = element.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
-      duration: (selected === "payments" ? 13000 : selected === "assistant" || selected === "website" ? 12000 : 7000) + 1500,
+      duration: sceneTiming[selected].total,
       fill: "forwards",
     });
     timer.current = animation;
@@ -385,7 +390,7 @@ export default function B2Showcase({ compact = false }: { compact?: boolean }) {
     return () => { animation.onfinish = null; animation.cancel(); timer.current = null; };
   }, [selected, run, reduced]);
 
-  const suspended = paused || focused || hovered || touching || hidden || !visible || reduced;
+  const suspended = paused || focused || touching || hidden || !visible || reduced;
   useEffect(() => {
     if (!timer.current) {return;}
     if (suspended) {timer.current.pause();} else {timer.current.play();}
@@ -412,9 +417,8 @@ export default function B2Showcase({ compact = false }: { compact?: boolean }) {
         data-seen={seen}
         data-enhanced={enhanced}
         data-paused={suspended}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocusCapture={() => setFocused(true)}
+        style={{ '--story-duration': `${sceneTiming[selected].story}ms` } as React.CSSProperties}
+        onFocusCapture={(event) => setFocused(event.target.matches(':focus-visible'))}
         onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) {setFocused(false);} }}
         aria-label="Explore Schedulaa workflows"
         onTouchStart={(event) => {
