@@ -9,6 +9,7 @@ import HeroWorkflowHexShowcase from './HeroWorkflowHexShowcase';
 type HeroProps = {
   source?: any;
   locale?: AppLocale;
+  previewCopy?: boolean;
 };
 
 type HeroFeatureItem = { id: number; text: string };
@@ -98,12 +99,16 @@ const featureItemsByLocale: Record<string, HeroFeatureItem[]> = {
   ],
 };
 
-const Hero = ({ source, locale = 'en' }: HeroProps) => {
+const Hero = ({ source, locale = 'en', previewCopy = false }: HeroProps) => {
   const returnTo = marketingReturnTo(locale, '/');
   const hero = source?.hero || {};
-  const heroCopy = heroCopyByLocale[locale] || heroCopyByLocale.en;
+  const heroCopy = previewCopy ? {
+    line1: 'Bring your business online.', line2: 'Run it with AI.',
+    subtitle: heroCopyEn.subtitle,
+    primaryCta: heroCopyEn.primaryCta, secondaryCta: heroCopyEn.secondaryCta,
+  } : heroCopyByLocale[locale] || heroCopyByLocale.en;
   const featureItems = featureItemsByLocale[locale] || featureItemsByLocale.en;
-  const isEnglishHero = locale === 'en';
+  const isEnglishHero = locale === 'en' && !previewCopy;
 
   return (
     <section className="relative z-20 overflow-hidden bg-[url('/images/ns-img-295.webp')] bg-cover bg-top bg-no-repeat pt-[144px] pb-[72px] md:pt-[206px] md:pb-[112px]">
