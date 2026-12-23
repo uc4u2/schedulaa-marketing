@@ -19,7 +19,8 @@ Local production-build comparison at 1366×768, five fresh headless-browser
 loads per route, cache disabled, external requests blocked and no network or
 CPU throttling: median DOMContentLoaded was 177 ms on `/en/` and 135 ms on
 the preview; observed median LCP was 200 ms versus 252 ms; median encoded
-resource bytes were 985,480 versus 1,005,164. This is a local directional
+resource bytes were 985,480 versus 1,005,164. This was measured before the
+small follow-up scene-registry refactor. This is a local directional
 comparison, not a Lighthouse run or a field-performance estimate; the first
 route was measured before the second and OS/server caches were warm. Repeat
 under representative network and device conditions before release.
