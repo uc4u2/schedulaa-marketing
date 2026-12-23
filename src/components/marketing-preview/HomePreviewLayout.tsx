@@ -8,6 +8,7 @@ import Hero from '@/vendor-forex/src/components/home/Hero';
 import Pricing from '@/vendor-forex/src/components/home/Pricing';
 import HomepageShowcase from '@/components/marketing-preview/HomepageShowcase';
 import PlacementShowcase from '@/components/marketing-preview/PlacementShowcase';
+import B2Showcase from '@/components/marketing-preview/B2Showcase';
 import Services from '@/vendor-forex/src/components/home/Services';
 import Steps from '@/vendor-forex/src/components/home/Steps';
 import { getLandingSource } from '@/legacy-content/features/getLandingSource';
@@ -22,7 +23,7 @@ import Link from 'next/link';
 
 type Props = {
   locale: AppLocale;
-  placement?: 'a' | 'b';
+  placement?: 'a' | 'b' | 'b2';
 };
 
 const MOBILE_APP_SECTION_COPY = {
@@ -211,21 +212,21 @@ export default function HomePreviewLayout({ locale, placement }: Props) {
   const returnTo = marketingReturnTo(locale, '/');
   return (
     <main>
-      {placement === 'b' ? (
-        <div className="placement-unified">
+      {placement === 'b' || placement === 'b2' ? (
+        <div className={`placement-unified ${placement === 'b2' ? 'b2-unified' : ''}`}>
           <div className="placement-hero">
-            <h1>Bring your business online.<br />Run it with AI.</h1>
+            <h1>Bring your business online.<br /><span className={placement === 'b2' ? 'b2-gradient-text' : undefined}>Run it with AI.</span></h1>
             <p>Build your website, take bookings, sell products, get paid and manage your team — all in one place.</p>
             <div className="placement-hero-actions">
-              <TrackedLink href={buildAppUrl('/register', { returnTo })} className="btn btn-secondary-v2 btn-md" eventName="Lead" eventParams={{ content_name: 'Homepage Start Free', page_path: '/' }} analyticsCta={{ name: 'start_free', pagePath: '/', placement: 'hero' }}>Start free</TrackedLink>
-              <TrackedLink href={bookDemoHref} className="btn btn-white btn-md" eventName="Lead" eventParams={{ content_name: 'Homepage Book Demo', page_path: '/' }} analyticsCta={{ name: 'book_demo', pagePath: '/', placement: 'hero' }}>Book a demo</TrackedLink>
+              <TrackedLink href={buildAppUrl('/register', { returnTo })} className="btn btn-secondary-v2 btn-md" eventName="Lead" eventParams={{ content_name: 'Homepage Start Free', page_path: '/' }} analyticsCta={{ name: 'start_free', pagePath: '/', placement: 'hero' }}>{placement === 'b2' ? 'Start Free' : 'Start free'}</TrackedLink>
+              <TrackedLink href={bookDemoHref} className="btn btn-white btn-md" eventName="Lead" eventParams={{ content_name: 'Homepage Book Demo', page_path: '/' }} analyticsCta={{ name: 'book_demo', pagePath: '/', placement: 'hero' }}>{placement === 'b2' ? 'Book a Demo' : 'Book a demo'}</TrackedLink>
             </div>
           </div>
-          <PlacementShowcase compact />
+          {placement === 'b2' ? <B2Showcase compact /> : <PlacementShowcase compact />}
         </div>
       ) : <Hero source={source} locale={locale} previewCopy />}
       {placement === 'a' && <PlacementShowcase />}
-      {placement ? <div className="placement-integrations"><Clients locale={locale} /></div> : <Clients locale={locale} />}
+      {placement ? <div className={`placement-integrations ${placement === 'b2' ? 'b2-integrations' : ''}`}>{placement === 'b2' && <p className="b2-integrations-title">Works with the tools you already use.</p>}<Clients locale={locale} /></div> : <Clients locale={locale} />}
       <section className="py-12 md:py-16">
         <div className="main-container">
           <article className="overflow-hidden rounded-[28px] border border-stroke-2 bg-white shadow-[0_20px_65px_rgba(15,23,42,0.08)] dark:border-stroke-7 dark:bg-background-8">
