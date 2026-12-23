@@ -54,6 +54,14 @@ export function middleware(request: NextRequest) {
   const segments = pathname.split('/').filter(Boolean);
   const maybeLocale = segments[0];
 
+  // Preview routes are local opt-in only, including locale-prefixed URLs.
+  if (
+    process.env.MARKETING_INTERNAL_PREVIEW !== '1' &&
+    (segments[0] === 'internal-preview' || (isSupportedLocale(maybeLocale) && segments[1] === 'internal-preview'))
+  ) {
+    return new NextResponse('Not Found', { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
+  }
+
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
