@@ -1,0 +1,36 @@
+.muse-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  min-height: 570px;
+  background: radial-gradient(ellipse at 8% 4%, #bba9f4 0, transparent 48%), radial-gradient(ellipse at 94% 2%, #91c8f1 0, transparent 47%), radial-gradient(ellipse at 20% 100%, #8ee8f0 0, transparent 44%), radial-gradient(ellipse at 85% 100%, #fac298 0, transparent 48%), #dfedfb;
+  color: #17203a;
+}
+.muse-ring { position: absolute; border: 1px solid #ffffff9c; border-radius: 50%; pointer-events: none; }
+.muse-ring-one { width: 32%; aspect-ratio: 1; top: 8%; right: 7%; }
+.muse-ring-two { width: 17%; aspect-ratio: 1; bottom: 9%; left: 6%; }
+.muse-message { position: absolute; left: 7%; top: 10%; display: flex; align-items: center; gap: 12px; z-index: 2; animation: muse-message 12s both; }
+.muse-message img { border-radius: 50%; width: 54px; height: 54px; object-fit: cover; border: 3px solid white; box-shadow: 0 9px 22px #312e8129; }
+.muse-message span { background: #fff; border-radius: 18px 18px 18px 5px; padding: 17px 21px; font-size: clamp(13px, 1.2vw, 20px); font-weight: 650; letter-spacing: -.02em; box-shadow: 0 14px 32px #312e8126; }
+.muse-processing { position: absolute; left: 20%; top: 31%; padding: 13px 20px; background: #fffffff0; border-radius: 30px; font-weight: 600; box-shadow: 0 12px 28px #312e8124; animation: muse-processing 12s both; }
+.muse-processing span { color: #f97316; font-size: 22px; margin-right: 6px; }.muse-processing b { color: #f97316; }
+.muse-service { position: absolute; width: min(61%, 400px); top: 25%; left: 30%; padding: 13px; background: white; border-radius: 21px; box-shadow: 0 20px 48px #312e812b, 0 4px 12px #312e8116; animation: muse-card 12s both; }
+.muse-photo { position: relative; overflow: hidden; height: 145px; border-radius: 13px; }.muse-photo img { object-fit: cover; object-position: center 42%; }.muse-photo span { position: absolute; top: 12px; left: 12px; background: #fffffff2; border-radius: 20px; color: #387556; padding: 6px 11px; font-size: 12px; font-weight: 700; }
+.muse-details { padding: 14px 6px 3px; }.muse-title { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: clamp(17px, 1.65vw, 28px); letter-spacing: -.04em; }.muse-title strong,.muse-title b { font-weight: 800; }.muse-details p { color: #64748b; margin: 4px 0 13px; font-size: 14px; }.muse-meta { border-top: 1px solid #edf1f5; padding: 12px 0; display: flex; gap: 20px; font-size: 14px; font-weight: 600; color: #334155; }
+.muse-approve { display: grid; place-items: center; position: relative; height: 44px; border-radius: 12px; color: white; background: linear-gradient(135deg,#fb923c,#f97316); box-shadow: 0 9px 18px #f9731650; font-size: 17px; font-weight: 700; animation: muse-button 12s both; }.muse-approve span,.muse-approve b { position: absolute; }.muse-approve span { animation: muse-approve-text 12s both; }.muse-approve b { animation: muse-approved-text 12s both; }
+.muse-cursor { position: absolute; z-index: 5; width: 28px; left: 75%; top: 76%; filter: drop-shadow(0 3px 4px #0f172a55); animation: muse-cursor 12s both; }
+.muse-success { position: absolute; right: 3%; bottom: 7%; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 13px 17px; background: white; border-radius: 15px; box-shadow: 0 15px 32px #1665342e; color: #14532d; font-size: 14px; animation: muse-success 12s both; }.muse-success span { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; background: #dcfce7; color: #16a34a; font-weight: 800; }
+@keyframes muse-message { 0% { opacity: 0; transform: translate(-30px,20px); } 9%, 100% { opacity: 1; transform: none; } 30%, 100% { transform: scale(.9); transform-origin: left center; } }
+@keyframes muse-processing { 0%, 16% { opacity: 0; transform: translateY(20px); } 22%, 29% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes muse-card { 0%, 29% { opacity: 0; transform: translate(35px,55px) scale(.96); } 39%, 66% { opacity: 1; transform: none; } 75%, 100% { opacity: 1; transform: translateX(-10%); } }
+@keyframes muse-cursor { 0%, 53% { opacity: 0; transform: translate(90px,45px); } 57% { opacity: 1; } 64% { opacity: 1; transform: translate(-50px,-12px); } 68% { opacity: 1; transform: translate(-50px,-7px) scale(.87); } 72%, 100% { opacity: 0; transform: translate(-50px,-12px); } }
+@keyframes muse-button { 0%, 65% { background: #f97316; } 69%, 100% { background: #16a34a; box-shadow: 0 9px 18px #16a34a45; } }
+@keyframes muse-approve-text { 0%, 67% { opacity: 1; } 69%, 100% { opacity: 0; } }
+@keyframes muse-approved-text { 0%, 67% { opacity: 0; } 69%, 100% { opacity: 1; } }
+@keyframes muse-success { 0%, 68% { opacity: 0; transform: translate(40px,20px) scale(.95); } 76%, 100% { opacity: 1; transform: none; } }
+@media (max-width: 700px) { .muse-art { min-height: 560px; }.muse-message { top: 7%; left: 5%; right: 5%; }.muse-message img { width: 43px; height: 43px; }.muse-message span { font-size: 13px; padding: 13px; }.muse-service { width: 78%; left: 17%; top: 22%; }.muse-photo { height: 132px; }.muse-title { font-size: 19px; }.muse-success { bottom: 4%; font-size: 12px; }.muse-processing { left: 14%; font-size: 13px; } }
+.oc-section[data-enhanced="false"] .muse-art * { animation: none; }
+.oc-section[data-enhanced="false"] .muse-processing,.oc-section[data-enhanced="false"] .muse-cursor,.oc-section[data-enhanced="false"] .muse-approve span { display: none; }
+.oc-section[data-enhanced="false"] .muse-approve { background: #16a34a; }
+@media (prefers-reduced-motion: reduce) { .muse-art * { animation: none !important; }.muse-processing,.muse-cursor,.muse-approve span { display: none; }.muse-approve { background: #16a34a; }.muse-approve b,.muse-success,.muse-service,.muse-message { opacity: 1; } }
