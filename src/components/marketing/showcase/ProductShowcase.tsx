@@ -151,7 +151,7 @@ export function AssistantScene() {
 
 export function WebsiteScene() {
   return <div className="website-art" role="img" aria-label="Illustration of a landscaping website prepared for review">
-    <div className="website-request"><Image src="/images/marketing/muse-website-preview/owner-male.webp" alt="" width={88} height={88}/><span>Create a modern website for my landscaping business.</span></div>
+    <div className="website-request"><Image src="/images/marketing/muse-website-preview/owner-male.webp" alt="" width={88} height={88}/><span>Refresh my landscaping website.</span></div>
     <div className="website-processing">✦ &nbsp; Preparing your website <b>•••</b></div>
     <div className="website-browser">
       <div className="website-bar"><i/><i/><i/><span>evergreen.example</span></div>
@@ -160,7 +160,7 @@ export function WebsiteScene() {
       <div className="website-services"><span>Landscape Design<small>Custom plans</small></span><span>Lawn Care<small>Weekly service</small></span><span>Garden Care<small>Year-round care</small></span></div>
     </div>
     <div className="website-phone"><div><Image src="/images/marketing/muse-website-preview/landscaping.webp" alt="" width={180} height={110}/><strong>Evergreen Landscaping</strong><b>Beautiful landscapes.</b><span>Request a Quote</span></div></div>
-    <div className="website-success">✓ &nbsp; Website ready for review</div>
+    <div className="website-success">✓ &nbsp; Draft ready for review</div>
   </div>;
 }
 
