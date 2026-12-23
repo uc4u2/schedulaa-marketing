@@ -34,6 +34,10 @@ note until a real demonstration is implemented.
 | M04-D2 | `65f14268` | Approved inset showcase design preview | Depends on C and D styles; the homepage preview also imports D2 styles. |
 | M05-preview | `263b2685` | Gated full-homepage review fixture and guides investigation | Depends on the Hero preview and C/D/D2 preview styles. The real homepage remains unchanged. |
 | M05-registry | `6bdffc72` | Scene registry for the homepage review fixture | Depends on `263b2685`; reverse this before reversing the fixture. |
+| M04-Muse-site | `657d816e` | Supplied Website Builder images | Used by the placement showcase; revert only after its consumers. |
+| M04-autoplay | `6b4557d8` | Shared autoplay, Website Builder scene and placement CSS | Depends on prior C/D/D2 styles and Muse images. Autoplay and the new scene share a component and are not independently revertible as commits. |
+| M09-A | `8657a735` | Shared placement logic and route A | Depends on the autoplay showcase and the original preview layout. It also contains the shared conditional for B. |
+| M09-B | `08be47db` | Route B | Depends on M09-A's shared conditional and autoplay showcase. |
 
 The IDs describe checkpoint work only; no gallery replacement, production AI demo,
 product page, pricing claim, navigation, translation rollout or M05–M16
@@ -42,6 +46,12 @@ a working AI demonstration. Do not publish a paid-assistant claim before the
 separate Phase 1 enforcement is deployed and verified.
 
 ## Reversal and reapplication
+
+For placement previews, remove B with `git revert 08be47db`. To remove both
+placements and the added shared implementation, reverse in order:
+`git revert 08be47db 8657a735 6b4557d8 657d816e`; reapply in reverse dependency
+order with `git cherry-pick 657d816e 6b4557d8 8657a735 08be47db`. Keep this
+manifest in sync. This sequence has not been rehearsed in a separate worktree.
 
 To remove only the full-homepage review fixture on a clean branch, use
 `git revert 6bdffc72 263b2685`; reapply with `git cherry-pick 263b2685 6bdffc72`. Its files
