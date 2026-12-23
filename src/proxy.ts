@@ -10,7 +10,8 @@ export function proxy(request: NextRequest) {
   }
   const response = middleware(request);
   // The dedicated staging host must never become a search result or canonical.
-  if (request.nextUrl.hostname === 'schedulaa-marketing-staging.onrender.com') {
+  const host = (request.headers.get('host') || request.nextUrl.hostname).split(':')[0].toLowerCase();
+  if (host === 'schedulaa-marketing-staging.onrender.com') {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
   return response;
