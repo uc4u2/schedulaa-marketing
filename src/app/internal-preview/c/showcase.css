@@ -1,0 +1,1059 @@
+.oc-page {
+  font-family: Arial, sans-serif;
+  color: #17243a;
+}
+.oc-section {
+  --tone: #e6e6ff;
+  --accent: #6466bd;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 175px 28px 90px;
+  background:
+    radial-gradient(ellipse at 12% 2%, #fce5d7 0, transparent 35%),
+    radial-gradient(ellipse at 92% 18%, #e6dcff 0, transparent 42%),
+    linear-gradient(145deg, #e5f4ff, #f5eef3 56%, #fff1e6);
+}
+.oc-section.oc-booking {
+  --tone: #dff3fb;
+  --accent: #2583a5;
+}
+.oc-section.oc-team {
+  --tone: #ddf3e9;
+  --accent: #3a947c;
+}
+.oc-section::before,
+.oc-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.oc-section::before {
+  background:
+    radial-gradient(ellipse at 10% 10%, #e7dcff 0, transparent 37%),
+    radial-gradient(ellipse at 85% 20%, #bfe9f5 0, transparent 45%),
+    linear-gradient(145deg, #e7f5ff, #f2f8fc 60%, #fff0e4);
+}
+.oc-section::after {
+  background:
+    radial-gradient(ellipse at 8% 3%, #dceaff 0, transparent 38%),
+    radial-gradient(ellipse at 90% 20%, #bfe9db 0, transparent 44%),
+    linear-gradient(145deg, #edf8f3, #edf5fc 58%, #fff1e7);
+}
+.oc-section.oc-booking::before,
+.oc-section.oc-team::after {
+  opacity: 1;
+}
+.oc-shell {
+  max-width: 1320px;
+  margin: auto;
+}
+.oc-intro {
+  text-align: center;
+  max-width: 730px;
+  margin: 0 auto 45px;
+}
+.oc-intro > span {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  color: #b25b39;
+}
+.oc-intro h1 {
+  font-size: clamp(40px, 5.1vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  color: #18243a;
+  margin: 15px 0;
+}
+.oc-intro p {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #5a687c;
+}
+.oc-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 20px;
+}
+.oc-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  padding: 11px 19px;
+  color: #45566e;
+  background: transparent;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.oc-nav-item.active {
+  background: #ffffffe6;
+  border-color: #fff;
+  box-shadow: 0 8px 28px #3b4a6814;
+  color: #1c304d;
+}
+.oc-nav-icon,
+.oc-cap-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #ffffffa8;
+  color: var(--accent);
+}
+.oc-nav-icon svg,
+.oc-cap-icon svg {
+  width: 23px;
+  height: 23px;
+}
+.oc-nav-item.active:after {
+  content: "";
+  position: absolute;
+  bottom: -21px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #e8eaf6;
+}
+.oc-panel {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.83fr) minmax(0, 1.17fr);
+  min-height: 570px;
+  background: #fff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    0 25px 70px #4f546b1a,
+    0 4px 16px #4f546b0b;
+}
+.oc-copy {
+  padding: 74px 50px 35px 62px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  animation: oc-copy-in 0.5s ease both;
+}
+.oc-capability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  font-size: 14px;
+  color: #56647a;
+}
+.oc-cap-icon {
+  background: var(--tone);
+}
+.oc-copy h2 {
+  font-size: clamp(36px, 3.4vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  color: #16243a;
+  margin: 29px 0 18px;
+  max-width: 430px;
+}
+.oc-copy > p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #617087;
+  max-width: 385px;
+}
+.oc-learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #1e3553;
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 26px;
+  border-bottom: 1px solid #a1b2c8;
+  padding-bottom: 5px;
+}
+.oc-learn span {
+  font-size: 19px;
+}
+.oc-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 35px;
+}
+.oc-controls button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dce3eb;
+  border-radius: 50%;
+  background: #fff;
+  color: #263c55;
+  font-size: 19px;
+  cursor: pointer;
+}
+.oc-controls .oc-replay {
+  width: auto;
+  border-radius: 24px;
+  padding: 0 14px;
+  font-size: 15px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.oc-replay span {
+  font-size: 12px;
+  font-weight: 700;
+}
+.oc-controls button:hover,
+.oc-nav-item:hover {
+  border-color: #9db5cc;
+}
+.oc-controls button:focus-visible,
+.oc-nav-item:focus-visible,
+.oc-learn:focus-visible {
+  outline: 3px solid #2967dc;
+  outline-offset: 3px;
+}
+.oc-stage {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--tone);
+}
+.oc-stage-inner {
+  height: 100%;
+  animation: oc-stage-in 0.55s ease both;
+}
+.oc-art {
+  height: 100%;
+  min-height: 570px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.oc-art strong,
+.oc-art b {
+  color: #1c2c43;
+}
+.oc-art small {
+  display: block;
+  color: #7a8799;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.oc-caption {
+  text-align: center;
+  color: #6b7486;
+  font-size: 12px;
+  margin-top: 18px;
+}
+.oc-ai-art {
+  background: radial-gradient(circle at 65% 35%, #f8f1ff, #dfddfa 55%, #cbdcf6);
+}
+.oc-book-art {
+  background: radial-gradient(circle at 42% 35%, #f2feff, #d6f1f8 60%, #c1e3f0);
+}
+.oc-team-art {
+  background: radial-gradient(circle at 55% 35%, #f8fffa, #d5f1e4 58%, #c8e5ef);
+}
+.oc-ai-orbit,
+.oc-orb {
+  position: absolute;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+  z-index: -1;
+}
+.oc-orbit-one {
+  width: 430px;
+  height: 430px;
+  left: 12%;
+  top: 9%;
+}
+.oc-orbit-two {
+  width: 530px;
+  height: 530px;
+  left: 5%;
+  top: 0;
+}
+.oc-orb {
+  width: 480px;
+  height: 480px;
+  left: 15%;
+  top: 8%;
+  background: #ffffff45;
+}
+.oc-request,
+.oc-assistant-card,
+.oc-booking-card,
+.oc-team-card,
+.oc-provider,
+.oc-team-assignment,
+.oc-toast {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #ffffffb8;
+  box-shadow:
+    0 18px 45px #3446631c,
+    0 2px 10px #3446630d;
+}
+.oc-request {
+  left: 10%;
+  top: 13%;
+  width: 62%;
+  padding: 19px 23px;
+  border-radius: 18px 18px 18px 4px;
+  animation: oc-request-in 7s ease both;
+}
+.oc-tiny-label,
+.oc-service-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #7b83a0;
+}
+.oc-request p {
+  font-size: 17px;
+  color: #283851;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+.oc-processing {
+  position: absolute;
+  left: 24%;
+  top: 29%;
+  color: #5e63a3;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  animation: oc-processing 7s ease both;
+}
+.oc-ai-card {
+  left: 20%;
+  top: 34%;
+  width: 67%;
+  border-radius: 19px;
+  padding: 20px;
+  animation: oc-card-in 7s ease both;
+}
+.oc-card-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.oc-card-top > div {
+  flex: 1;
+}
+.oc-card-top strong,
+.oc-provider strong,
+.oc-toast strong,
+.oc-team-assignment strong {
+  display: block;
+  font-size: 13px;
+}
+.oc-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #f0edff;
+  color: #6d63bc;
+}
+.oc-mark svg {
+  width: 22px;
+}
+.oc-dots {
+  color: #a2adbd;
+  letter-spacing: 2px;
+}
+.oc-service {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 0;
+  margin-top: 10px;
+  border-bottom: 1px solid #eef0f5;
+}
+.oc-service-photo {
+  position: relative;
+  width: 77px;
+  height: 70px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.oc-service-photo img {
+  object-fit: cover;
+  object-position: 100% center;
+}
+.oc-service > div:nth-child(2) {
+  flex: 1;
+}
+.oc-service strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.oc-service b {
+  align-self: center;
+  font-size: 16px;
+}
+.oc-approval {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 15px;
+  font-size: 12px;
+  color: #7a8799;
+}
+.oc-approval b {
+  color: #338468;
+}
+.oc-approval-status {
+  position: relative;
+  text-align: right;
+  min-width: 110px;
+}
+.oc-approval-wait {
+  position: absolute;
+  right: 0;
+  color: #8b779b;
+  opacity: 0;
+  animation: oc-await 7s ease both;
+}
+.oc-approved {
+  animation: oc-approved 7s ease both;
+}
+@keyframes oc-await {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  54%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes oc-approved {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  58%,
+  100% {
+    opacity: 1;
+  }
+}
+.oc-toast {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 15px;
+  padding: 14px 17px;
+  z-index: 4;
+}
+.oc-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #dff7e8;
+  color: #28835a;
+  font-weight: 800;
+  font-size: 15px;
+}
+.oc-ai-done {
+  right: 5%;
+  bottom: 10%;
+  animation: oc-toast-in 7s ease both;
+}
+.oc-booking-card {
+  width: 62%;
+  left: 18%;
+  top: 10%;
+  border-radius: 20px;
+  padding: 23px 25px;
+  animation: oc-card-in 7s ease both;
+}
+.oc-booking-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.oc-booking-head strong {
+  font-size: 14px;
+}
+.oc-mini-logo {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  background: #ecf6f3;
+  color: #469479;
+  font-size: 22px;
+}
+.oc-calendar-title {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0 13px;
+  font-size: 13px;
+}
+.oc-calendar-title span {
+  color: #90a2b5;
+}
+.oc-weekdays,
+.oc-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 5px;
+}
+.oc-weekdays {
+  color: #9aa8b7;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.oc-days span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #43536b;
+}
+.oc-days .oc-selected-date {
+  background: #307caa;
+  color: white;
+  font-weight: 800;
+  animation: oc-select-date 7s ease both;
+}
+.oc-time-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #33445b;
+}
+.oc-time-heading span {
+  font-size: 10px;
+  font-weight: 500;
+  color: #8b99aa;
+}
+.oc-times {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  animation: oc-times-in 7s ease both;
+}
+.oc-times span {
+  flex: 1;
+  text-align: center;
+  padding: 9px 4px;
+  border: 1px solid #d6e4ec;
+  border-radius: 8px;
+  color: #50839d;
+  font-size: 11px;
+  font-weight: 700;
+}
+.oc-times .oc-chosen-time {
+  background: #e2f3fa;
+  border-color: #7fc8e4;
+  color: #226b91;
+  animation: oc-select-time 7s ease both;
+}
+.oc-avatar {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #e8edf9;
+  overflow: hidden;
+  flex: none;
+}
+.oc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+}
+.oc-provider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  right: 3%;
+  top: 25%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  animation: oc-provider-in 7s ease both;
+}
+.oc-provider > span:last-child {
+  color: #e6a35f;
+}
+.oc-book-done {
+  left: 5%;
+  bottom: 9%;
+  animation: oc-toast-in 7s ease both;
+}
+.oc-team-card {
+  width: 77%;
+  left: 11%;
+  top: 18%;
+  border-radius: 19px;
+  padding: 22px;
+  animation: oc-card-in 7s ease both;
+}
+.oc-team-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.oc-team-head strong {
+  display: block;
+  font-size: 16px;
+  margin-top: 5px;
+}
+.oc-team-published {
+  background: #e6f7ec;
+  color: #348460;
+  border-radius: 99px;
+  padding: 6px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  animation: oc-published 7s ease both;
+}
+.oc-team-grid {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  align-items: center;
+  gap: 7px;
+}
+.oc-team-days {
+  color: #95a3b2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding-bottom: 8px;
+}
+.oc-team-row {
+  border-top: 1px solid #edf1f4;
+  padding: 12px 0;
+}
+.oc-team-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.oc-team-person .oc-avatar {
+  width: 33px;
+  height: 33px;
+}
+.oc-team-person strong {
+  font-size: 11px;
+}
+.oc-team-person small {
+  font-size: 10px;
+}
+.oc-shift {
+  padding: 9px 6px;
+  border-radius: 7px;
+  background: #e7f0fb;
+  color: #4d79a5;
+  font-size: 11px;
+  font-weight: 800;
+}
+.oc-shift small {
+  font-size: 9px;
+  color: #87a2bf;
+}
+.oc-shift-1 {
+  background: #e9e6f9;
+  color: #7469a8;
+}
+.oc-shift-2 {
+  background: #e6f5eb;
+  color: #559473;
+}
+.oc-shift-assign {
+  animation: oc-assignment 7s ease both;
+}
+.oc-team-assignment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  right: 4%;
+  top: 7%;
+  padding: 12px 15px;
+  border-radius: 15px;
+  animation: oc-provider-in 7s ease both;
+}
+.oc-team-assignment > span:last-child {
+  color: #348460;
+  font-weight: 800;
+}
+.oc-team-done {
+  right: 5%;
+  bottom: 9%;
+  animation: oc-toast-in 7s ease both;
+}
+.oc-section[data-visible="false"] *,
+.oc-section[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+.oc-section[data-enhanced="false"] * {
+  animation: none !important;
+}
+@keyframes oc-copy-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oc-stage-in {
+  from {
+    opacity: 0.65;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oc-request-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  10%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oc-processing {
+  0%,
+  9% {
+    opacity: 0;
+  }
+  15%,
+  22% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes oc-card-in {
+  0%,
+  14% {
+    opacity: 0.25;
+    transform: translateY(14px);
+  }
+  28%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oc-provider-in {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  42%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oc-toast-in {
+  0%,
+  65% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  76%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oc-select-date {
+  0%,
+  17% {
+    background: transparent;
+    color: #43536b;
+  }
+  30%,
+  100% {
+    background: #307caa;
+    color: white;
+  }
+}
+@keyframes oc-times-in {
+  0%,
+  22% {
+    opacity: 0.25;
+    transform: translateY(7px);
+  }
+  35%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oc-select-time {
+  0%,
+  38% {
+    background: #fff;
+    border-color: #d6e4ec;
+  }
+  50%,
+  100% {
+    background: #e2f3fa;
+    border-color: #7fc8e4;
+  }
+}
+@keyframes oc-assignment {
+  0%,
+  32% {
+    opacity: 0.15;
+    transform: translateX(-9px);
+  }
+  50%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes oc-published {
+  0%,
+  59% {
+    opacity: 0.25;
+  }
+  72%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (max-width: 1000px) {
+  .oc-panel {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+  .oc-copy {
+    padding: 48px 30px;
+  }
+  .oc-copy h2 {
+    font-size: 38px;
+  }
+  .oc-art,
+  .oc-panel {
+    min-height: 500px;
+  }
+  .oc-booking-card {
+    width: 72%;
+    left: 12%;
+  }
+  .oc-team-card {
+    width: 87%;
+    left: 6%;
+  }
+}
+@media (max-width: 700px) {
+  .oc-section {
+    padding: 125px 14px 55px;
+  }
+  .oc-intro {
+    margin-bottom: 28px;
+  }
+  .oc-intro h1 {
+    font-size: 40px;
+  }
+  .oc-intro p {
+    font-size: 15px;
+  }
+  .oc-nav {
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .oc-nav-item {
+    flex: 1;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 3px;
+    font-size: 11px;
+  }
+  .oc-nav-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .oc-nav-item.active:after {
+    bottom: -15px;
+    width: 10px;
+    height: 10px;
+    border-width: 3px;
+  }
+  .oc-panel {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    min-height: 0;
+  }
+  .oc-copy {
+    padding: 28px 24px 25px;
+  }
+  .oc-copy h2 {
+    font-size: 34px;
+    margin: 18px 0 11px;
+  }
+  .oc-copy > p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .oc-learn {
+    margin-top: 15px;
+  }
+  .oc-controls {
+    margin-top: 0;
+    padding-top: 20px;
+  }
+  .oc-controls button {
+    width: 38px;
+    height: 38px;
+  }
+  .oc-art {
+    min-height: 500px;
+  }
+  .oc-request {
+    left: 6%;
+    top: 8%;
+    width: 76%;
+    padding: 14px 16px;
+  }
+  .oc-request p {
+    font-size: 14px;
+  }
+  .oc-processing {
+    top: 26%;
+  }
+  .oc-ai-card {
+    left: 8%;
+    top: 31%;
+    width: 83%;
+    padding: 15px;
+  }
+  .oc-ai-done {
+    right: 4%;
+    bottom: 7%;
+  }
+  .oc-booking-card {
+    width: 76%;
+    left: 8%;
+    top: 16%;
+    padding: 17px;
+  }
+  .oc-provider {
+    right: 1%;
+    top: 3%;
+    padding: 8px;
+  }
+  .oc-provider .oc-avatar {
+    width: 35px;
+    height: 35px;
+  }
+  .oc-book-done {
+    left: 4%;
+    bottom: 6%;
+  }
+  .oc-team-card {
+    width: 91%;
+    left: 4.5%;
+    top: 20%;
+    padding: 15px;
+  }
+  .oc-team-assignment {
+    right: 3%;
+    top: 5%;
+    padding: 8px;
+  }
+  .oc-team-assignment .oc-avatar {
+    width: 35px;
+    height: 35px;
+  }
+  .oc-team-grid {
+    grid-template-columns: 1.25fr repeat(2, 1fr);
+    gap: 5px;
+  }
+  .oc-team-grid > :nth-child(4) {
+    display: none;
+  }
+  .oc-team-done {
+    right: 4%;
+    bottom: 5%;
+  }
+  .oc-team-person .oc-avatar {
+    width: 29px;
+    height: 29px;
+  }
+  .oc-team-person strong {
+    font-size: 10px;
+  }
+  .oc-shift {
+    font-size: 10px;
+    padding: 8px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-section,
+  .oc-section *,
+  .oc-section::before,
+  .oc-section::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .oc-processing {
+    display: none;
+  }
+  .oc-approval-wait {
+    display: none;
+  }
+  .oc-request,
+  .oc-ai-card,
+  .oc-provider,
+  .oc-book-done,
+  .oc-team-assignment,
+  .oc-team-done,
+  .oc-ai-done,
+  .oc-team-published,
+  .oc-shift-assign,
+  .oc-times {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
