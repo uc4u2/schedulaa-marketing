@@ -10,6 +10,7 @@ type HeroProps = {
   source?: any;
   locale?: AppLocale;
   previewCopy?: boolean;
+  featuresPreview?: boolean;
 };
 
 type HeroFeatureItem = { id: number; text: string };
@@ -99,16 +100,25 @@ const featureItemsByLocale: Record<string, HeroFeatureItem[]> = {
   ],
 };
 
-const Hero = ({ source, locale = 'en', previewCopy = false }: HeroProps) => {
-  const returnTo = marketingReturnTo(locale, '/');
+const Hero = ({ source, locale = 'en', previewCopy = false, featuresPreview = false }: HeroProps) => {
+  const returnTo = marketingReturnTo(locale, featuresPreview ? '/features' : '/');
   const hero = source?.hero || {};
-  const heroCopy = previewCopy ? {
+  const heroCopy = featuresPreview ? {
+    line1: 'Everything you need to run your business.', line2: 'All in one place.',
+    subtitle: 'Build your website, sell products, manage bookings, collect payments, organize your team and handle payroll. Explore how Schedulaa brings it all together with AI.',
+    primaryCta: 'Start Free', secondaryCta: 'Compare Plans',
+  } : previewCopy ? {
     line1: 'Bring your business online.', line2: 'Run it with AI.',
     subtitle: 'Build your website, take bookings, sell products, get paid and manage your team. Connect your AI assistant and manage everyday tasks simply by asking.',
     primaryCta: 'Start Free', secondaryCta: 'See AI in Action',
   } : heroCopyByLocale[locale] || heroCopyByLocale.en;
-  const featureItems = previewCopy ? [{ id: 1, text: 'Everything you need to run your business in one place.' }] : featureItemsByLocale[locale] || featureItemsByLocale.en;
-  const isEnglishHero = locale === 'en' && !previewCopy;
+  const featureItems = featuresPreview ? [
+    { id: 1, text: 'AI-assisted website and business management.' },
+    { id: 2, text: 'Online booking, ecommerce, inventory and shipping.' },
+    { id: 3, text: 'Invoicing, payments and financial management.' },
+    { id: 4, text: 'Employee scheduling, time tracking and payroll.' },
+  ] : previewCopy ? [{ id: 1, text: 'Everything you need to run your business in one place.' }] : featureItemsByLocale[locale] || featureItemsByLocale.en;
+  const isEnglishHero = locale === 'en' && !previewCopy && !featuresPreview;
 
   return (
     <section className="relative z-20 overflow-hidden bg-[url('/images/ns-img-295.webp')] bg-cover bg-top bg-no-repeat pt-[144px] pb-[72px] md:pt-[206px] md:pb-[112px]">
@@ -186,13 +196,13 @@ const Hero = ({ source, locale = 'en', previewCopy = false }: HeroProps) => {
                 </li>
               </RevealAnimation>
             </ul>
-            <p className="mx-auto max-w-[320px] text-xs leading-5 text-white/58 sm:max-w-[430px] sm:text-sm md:text-center xl:mx-0 xl:max-w-none xl:text-left">
+            {!featuresPreview && <p className="mx-auto max-w-[320px] text-xs leading-5 text-white/58 sm:max-w-[430px] sm:text-sm md:text-center xl:mx-0 xl:max-w-none xl:text-left">
               <a href={ANDROID_APK_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-white/78 transition-colors hover:text-[#d9ff6a]">
                 Android app available now
               </a>
               <span className="px-1.5 sm:px-2 text-white/28">·</span>
               <span>iPhone app not currently available</span>
-            </p>
+            </p>}
           </div>
           <RevealAnimation delay={0.8} instant paintImmediately>
             <div className="pt-2 sm:pt-3 xl:pt-0">
