@@ -48,14 +48,14 @@ const overviewConfig = {
       title: "Unified Payroll & Scheduling Platform | Schedulaa",
       description:
         "Run payroll for Canada and the USA, generate ROE/T4/W-2 files, and publish payslips through the employee portal.",
-      image: `${BASE_URL}/images/payroll-overview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll`,
     },
     twitter: {
       card: "summary_large_image",
       title: "Schedulaa Payroll Overview",
       description: "Preview deductions, finalize slips, and keep employees informed across every region you support.",
-      image: `${BASE_URL}/images/payroll-overview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [
@@ -333,7 +333,7 @@ const canadaConfig = {
       title: "Canada Payroll Calculator for Small Businesses | Schedulaa",
       description:
         "Preview and finalize Canadian payroll with CPP, EI, provincial tax, bonuses, and tips. Export payslips, email staff, and provide a self-serve portal.",
-      image: `${BASE_URL}/images/payroll-canada-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll/canada`,
     },
     twitter: {
@@ -341,7 +341,7 @@ const canadaConfig = {
       title: "Canada Payroll Calculator for Small Businesses | Schedulaa",
       description:
         "Automate Canadian payroll with CPP, EI, provincial tax, vacation pay, and employee portals in one platform.",
-      image: `${BASE_URL}/images/payroll-canada-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [
@@ -531,7 +531,7 @@ const usaConfig = {
       title: "USA Payroll Calculator for Teams with Multi-State Workers | Schedulaa",
       description:
         "Preview US payroll in all states with federal tax, FICA, and Medicare. Finalize is supported in AK, FL, NV, SD, TX, WA, WY, TN, and NH.",
-      image: `${BASE_URL}/images/payroll-usa-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll/usa`,
     },
     twitter: {
@@ -539,7 +539,7 @@ const usaConfig = {
       title: "USA Payroll Calculator for Teams with Multi-State Workers | Schedulaa",
       description:
         "Schedulaa automates US payroll calculations, payslip exports, and employee self-serve downloads in one workflow.",
-      image: `${BASE_URL}/images/payroll-usa-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [

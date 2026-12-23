@@ -47,14 +47,14 @@ const overviewConfig = {
       title: "Cette section explique clairement la fonctionnalite dans Schedulaa.",
       description:
         "Cette section explique clairement la fonctionnalite dans Schedulaa.",
-      image: `${BASE_URL}/images/payroll-overview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll`,
     },
     twitter: {
       card: "summary_large_image",
       title: "En savoir plus",
       description: "En savoir plus",
-      image: `${BASE_URL}/images/payroll-overview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [
@@ -332,7 +332,7 @@ const canadaConfig = {
       title: "Cette section explique clairement la fonctionnalite dans Schedulaa.",
       description:
         "En savoir plus",
-      image: `${BASE_URL}/images/payroll-canada-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll/canada`,
     },
     twitter: {
@@ -340,7 +340,7 @@ const canadaConfig = {
       title: "Cette section explique clairement la fonctionnalite dans Schedulaa.",
       description:
         "Cette section explique clairement la fonctionnalite dans Schedulaa.",
-      image: `${BASE_URL}/images/payroll-canada-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [
@@ -530,7 +530,7 @@ const usaConfig = {
       title: "Cette section explique clairement la fonctionnalite dans Schedulaa.",
       description:
         "Oui, cette fonctionnalite est prise en charge dans le flux actuel de la plateforme.",
-      image: `${BASE_URL}/images/payroll-usa-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll/usa`,
     },
     twitter: {
@@ -538,7 +538,7 @@ const usaConfig = {
       title: "Cette section explique clairement la fonctionnalite dans Schedulaa.",
       description:
         "Cette section explique clairement la fonctionnalite dans Schedulaa.",
-      image: `${BASE_URL}/images/payroll-usa-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [

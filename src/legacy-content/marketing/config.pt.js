@@ -26,7 +26,7 @@ export const marketingPages = {
         title: "Esta secao explica claramente o recurso no Schedulaa.",
         description:
           "Sim, este recurso e suportado no fluxo atual da plataforma.",
-        image: `${BASE_URL}/images/marketing-hub-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
         url: `${BASE_URL}/marketing`,
       },
       twitter: {
@@ -34,7 +34,7 @@ export const marketingPages = {
         title: "Esta secao explica claramente o recurso no Schedulaa.",
         description:
           "Esta secao explica claramente o recurso no Schedulaa.",
-        image: `${BASE_URL}/images/marketing-hub-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
       },
     },
     schema: {
@@ -321,7 +321,7 @@ export const marketingPages = {
         title: "Esta secao explica claramente o recurso no Schedulaa.",
         description:
           "Saiba mais",
-        image: `${BASE_URL}/images/marketing-analytics-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-main.png`,
         url: `${BASE_URL}/marketing/analytics-dashboard`,
       },
       twitter: {
@@ -329,7 +329,7 @@ export const marketingPages = {
         title: "Esta secao explica claramente o recurso no Schedulaa.",
         description:
           "Esta secao explica claramente o recurso no Schedulaa.",
-        image: `${BASE_URL}/images/marketing-analytics-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-main.png`,
       },
     },
     schema: {

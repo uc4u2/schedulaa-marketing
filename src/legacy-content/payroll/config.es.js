@@ -47,14 +47,14 @@ const overviewConfig = {
       title: "Esta seccion explica claramente la funcionalidad dentro de Schedulaa.",
       description:
         "Esta seccion explica claramente la funcionalidad dentro de Schedulaa.",
-      image: `${BASE_URL}/images/payroll-overview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll`,
     },
     twitter: {
       card: "summary_large_image",
       title: "Mas informacion",
       description: "Mas informacion",
-      image: `${BASE_URL}/images/payroll-overview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [
@@ -332,7 +332,7 @@ const canadaConfig = {
       title: "Esta seccion explica claramente la funcionalidad dentro de Schedulaa.",
       description:
         "Mas informacion",
-      image: `${BASE_URL}/images/payroll-canada-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll/canada`,
     },
     twitter: {
@@ -340,7 +340,7 @@ const canadaConfig = {
       title: "Esta seccion explica claramente la funcionalidad dentro de Schedulaa.",
       description:
         "Esta seccion explica claramente la funcionalidad dentro de Schedulaa.",
-      image: `${BASE_URL}/images/payroll-canada-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [
@@ -530,7 +530,7 @@ const usaConfig = {
       title: "Esta seccion explica claramente la funcionalidad dentro de Schedulaa.",
       description:
         "Si, esta funcionalidad esta soportada en el flujo actual de la plataforma.",
-      image: `${BASE_URL}/images/payroll-usa-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payroll/usa`,
     },
     twitter: {
@@ -538,7 +538,7 @@ const usaConfig = {
       title: "Esta seccion explica claramente la funcionalidad dentro de Schedulaa.",
       description:
         "Esta seccion explica claramente la funcionalidad dentro de Schedulaa.",
-      image: `${BASE_URL}/images/payroll-usa-preview.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [

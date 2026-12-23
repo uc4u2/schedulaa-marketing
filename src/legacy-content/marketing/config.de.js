@@ -26,7 +26,7 @@ export const marketingPages = {
         title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
         description:
           "Ja, diese Funktion wird im aktuellen Plattform-Workflow unterstuetzt.",
-        image: `${BASE_URL}/images/marketing-hub-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
         url: `${BASE_URL}/marketing`,
       },
       twitter: {
@@ -34,7 +34,7 @@ export const marketingPages = {
         title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
         description:
           "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
-        image: `${BASE_URL}/images/marketing-hub-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
       },
     },
     schema: {
@@ -321,7 +321,7 @@ export const marketingPages = {
         title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
         description:
           "Mehr erfahren",
-        image: `${BASE_URL}/images/marketing-analytics-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-main.png`,
         url: `${BASE_URL}/marketing/analytics-dashboard`,
       },
       twitter: {
@@ -329,7 +329,7 @@ export const marketingPages = {
         title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
         description:
           "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
-        image: `${BASE_URL}/images/marketing-analytics-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-main.png`,
       },
     },
     schema: {

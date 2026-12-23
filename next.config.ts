@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: '/blog/multi-location-staffing', destination: '/en/blog/multi-location-operations', permanent: true },
+      ...LOCALES.map((locale) => ({ source: `/${locale}/blog/multi-location-staffing`, destination: '/en/blog/multi-location-operations', permanent: true })),
       {
         source: '/resources/schedulaa-vs-quickbooks-payroll.doc',
         destination: '/en/resources/schedulaa-vs-quickbooks-payroll',

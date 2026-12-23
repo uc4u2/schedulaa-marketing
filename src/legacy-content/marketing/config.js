@@ -26,7 +26,7 @@ export const marketingPages = {
         title: "Marketing & Analytics for Service Businesses | Schedulaa",
         description:
           "Launch campaigns, auto-build segments, export clients, and monitor KPIs with Advanced Analytics.",
-        image: `${BASE_URL}/images/marketing-hub-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
         url: `${BASE_URL}/marketing`,
       },
       twitter: {
@@ -34,7 +34,7 @@ export const marketingPages = {
         title: "Marketing & Analytics for Service Businesses | Schedulaa",
         description:
           "Schedulaa unifies campaigns, lifecycle segments, client exports, and enterprise analytics.",
-        image: `${BASE_URL}/images/marketing-hub-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
       },
     },
     schema: {
@@ -326,7 +326,7 @@ export const marketingPages = {
         title: "Advanced Analytics Dashboard | Schedulaa",
         description:
           "Track bookings, revenue, no-shows, retention, tip performance, and utilization with Advanced Analytics.",
-        image: `${BASE_URL}/images/marketing-analytics-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-main.png`,
         url: `${BASE_URL}/marketing/analytics-dashboard`,
       },
       twitter: {
@@ -334,7 +334,7 @@ export const marketingPages = {
         title: "Advanced Analytics Dashboard | Schedulaa",
         description:
           "Schedulaa's analytics suite covers KPIs, retention, leaderboards, coupon performance, and more.",
-        image: `${BASE_URL}/images/marketing-analytics-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-main.png`,
       },
     },
     schema: {

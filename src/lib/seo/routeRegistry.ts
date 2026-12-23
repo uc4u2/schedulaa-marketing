@@ -52,6 +52,7 @@ export const STATIC_ROUTES = [
   '/zapier',
   '/payslips',
   '/resources/staffing-formulas',
+  '/resources/automation-checklist',
   '/resources/schedulaa-vs-quickbooks-payroll',
   '/webinars/payroll-compliance',
 ] as const;
