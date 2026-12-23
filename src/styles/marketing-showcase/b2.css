@@ -32,6 +32,7 @@ body[data-b2-showcase-visible='true'] [data-marketing-demo-launcher]:not(:focus-
 body[data-b2-journey-visible='true'] [data-marketing-chat-launcher] { right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom)); width:48px; height:48px; padding:0; justify-content:center; }
 body[data-b2-journey-visible='true'] [data-marketing-chat-launcher] :is(.marketing-chat-label,.marketing-chat-dot) { display:none; }
 body[data-b2-journey-visible='true'] [data-marketing-chat-launcher] .marketing-chat-icon { display:block; width:23px; height:23px; }
+@media(max-width:900px) { body[data-b2-journey-visible='true'] [data-marketing-chat-launcher]:not(:focus-visible) { visibility:hidden; } }
 @media (max-width:700px) {
   body[data-b2-preview='true'] [data-marketing-chat-launcher] { right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom)); width:48px; height:48px; padding:0; justify-content:center; }
   body[data-b2-preview='true'] [data-marketing-chat-launcher] .marketing-chat-label { display:none; }
