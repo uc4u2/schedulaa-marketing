@@ -192,6 +192,7 @@ export default function SchedulaaAssistant() {
       {!open ? (
         <button
           type="button"
+          data-marketing-chat-launcher
           onClick={() => {
             setActiveTab('home');
             setOpen(true);
@@ -199,8 +200,9 @@ export default function SchedulaaAssistant() {
           className="fixed right-5 bottom-5 z-[120] inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-[linear-gradient(135deg,#0f172a_0%,#103456_58%,#155e8a_100%)] px-4 py-3 text-sm font-semibold text-lime-300 shadow-[0_18px_44px_rgba(2,12,33,0.46)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_52px_rgba(2,12,33,0.54)]"
           aria-label="Open Schedulaa Assistant"
         >
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-lime-300 shadow-[0_0_14px_rgba(163,230,53,0.8)]" />
-          Ask Schedulaa
+          <span className="marketing-chat-dot inline-block h-2.5 w-2.5 rounded-full bg-lime-300 shadow-[0_0_14px_rgba(163,230,53,0.8)]" />
+          <svg className="hidden marketing-chat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg>
+          <span className="marketing-chat-label">Ask Schedulaa</span>
         </button>
       ) : (
         <div

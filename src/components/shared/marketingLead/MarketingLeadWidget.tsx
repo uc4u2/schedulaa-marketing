@@ -237,6 +237,7 @@ export default function MarketingLeadWidget() {
       {!open ? (
         <button
           type="button"
+          data-marketing-demo-launcher
           onClick={openWidget}
           className="fixed bottom-5 left-3 z-[118] inline-flex max-w-[calc(100vw-1.5rem)] items-center gap-2 rounded-full border border-cyan-200/30 bg-[linear-gradient(135deg,#0f172a_0%,#103456_58%,#155e8a_100%)] px-3 py-3 text-[13px] font-semibold text-lime-300 shadow-[0_18px_44px_rgba(2,12,33,0.46)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_52px_rgba(2,12,33,0.54)] sm:left-5 sm:px-4 sm:text-sm"
           aria-haspopup="dialog"
