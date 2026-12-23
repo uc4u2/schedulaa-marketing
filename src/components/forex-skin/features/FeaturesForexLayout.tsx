@@ -1,4 +1,5 @@
 import CTA from '@/components/shared/cta/CTA';
+import OriginalHomeHero from '@/vendor-forex/src/components/home/Hero';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -6,7 +7,7 @@ import { SEARCH_INTENT_MAP } from '@/lib/seo/searchIntentMap';
 import { buildAppUrl, marketingReturnTo } from '@/utils/appLinks';
 import { AppLocale, withLocalePath } from '@/utils/locale';
 
-type Props = { locale: AppLocale };
+type Props = { locale: AppLocale; previewOriginalHero?: boolean };
 
 type Workflow = {
   title: string;
@@ -117,7 +118,7 @@ const workflows: Workflow[] = [
   },
 ];
 
-export default function FeaturesForexLayout({ locale }: Props) {
+export default function FeaturesForexLayout({ locale, previewOriginalHero = false }: Props) {
   if (locale !== 'en') {
     return (
       <main className="bg-background-3 py-32 dark:bg-background-7">
@@ -134,7 +135,7 @@ export default function FeaturesForexLayout({ locale }: Props) {
 
   return (
     <main className="bg-background-3 dark:bg-background-7">
-      <section className="border-b border-stroke-2 bg-white pb-16 pt-[140px] dark:border-stroke-7 dark:bg-background-6 md:pb-24 md:pt-[175px]">
+      {previewOriginalHero ? <OriginalHomeHero locale={locale} /> : <section className="border-b border-stroke-2 bg-white pb-16 pt-[140px] dark:border-stroke-7 dark:bg-background-6 md:pb-24 md:pt-[175px]">
         <div className="main-container grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <span className="badge badge-cyan-v2">Connected service operations</span>
@@ -169,7 +170,9 @@ export default function FeaturesForexLayout({ locale }: Props) {
             />
           </div>
         </div>
-      </section>
+      </section>}
+
+      {previewOriginalHero && <section className="py-16 md:py-20"><div className="main-container"><h2>More ways to run your business.</h2><p className="mt-4 max-w-3xl text-lg">Bring your website, bookings, products, payments and team together—and connect an AI assistant to help with everyday work.</p><div className="mt-8 grid gap-5 md:grid-cols-3"><article className="rounded-2xl bg-white p-6"><h3 className="text-heading-5">AI Assistant</h3><p className="mt-3">Ask your connected assistant to help update website content, services, products and team schedules.</p></article><article className="rounded-2xl bg-white p-6"><h3 className="text-heading-5">Commerce &amp; shipping</h3><p className="mt-3">Manage products and orders, with supported shipping rates and labels through EasyPost.</p></article><article className="rounded-2xl bg-white p-6"><h3 className="text-heading-5">Payments &amp; field work</h3><p className="mt-3">Connect estimates, invoices, payment links, work orders and field reporting.</p></article></div></div></section>}
 
       <nav
         aria-label="Feature sections"
