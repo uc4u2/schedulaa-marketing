@@ -4,6 +4,9 @@
 .premium-unified .placement-hero h1 { color:white; font-size:clamp(44px,5vw,70px); font-weight:600; letter-spacing:-.025em; }
 .premium-unified .b2-gradient-text { background:linear-gradient(100deg,#c7f2ff,#ffe4a3); background-clip:text; -webkit-text-fill-color:transparent; }
 .premium-unified .placement-hero p { color:#fff; font-size:19px; max-width:850px; }
+.premium-unified .placement-hero-actions a:first-child { background:#cbfa68; color:#13223a; border-color:#cbfa68; }
+.premium-unified .placement-hero-actions a:first-child:hover { background:#b8ef4e; }
+.premium-unified .placement-hero-actions a:focus-visible { outline:3px solid #fff; outline-offset:4px; }
 .premium-unified .oc-shell { max-width:1180px; }
 .premium-unified .oc-nav-item:not(.active) { color:#fff; }
 .premium-unified .oc-nav-icon { transform:scale(1.08); }
