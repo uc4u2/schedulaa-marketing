@@ -441,7 +441,7 @@ export default function B2Showcase({ compact = false }: { compact?: boolean }) {
       >
         <div className="oc-shell">
           {!compact && <div className="oc-intro">
-            <h1>One platform. Your entire business.</h1>
+            <h2>One platform. Your entire business.</h2>
             <p>
               Get online, take bookings, sell products and manage your team with the help of AI.
             </p>

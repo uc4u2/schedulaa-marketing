@@ -62,7 +62,7 @@
   font-weight: 800;
   color: #b25b39;
 }
-.oc-intro h1 {
+.oc-intro h2 {
   font-size: clamp(40px, 5.1vw, 66px);
   line-height: 1.05;
   letter-spacing: -0.055em;
@@ -891,7 +891,7 @@
   .oc-intro {
     margin-bottom: 28px;
   }
-  .oc-intro h1 {
+  .oc-intro h2 {
     font-size: 40px;
   }
   .oc-intro p {
