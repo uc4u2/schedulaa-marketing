@@ -38,6 +38,7 @@ note until a real demonstration is implemented.
 | M04-autoplay | `6b4557d8` | Shared autoplay, Website Builder scene and placement CSS | Depends on prior C/D/D2 styles and Muse images. Autoplay and the new scene share a component and are not independently revertible as commits. |
 | M09-A | `8657a735` | Shared placement logic and route A | Depends on the autoplay showcase and the original preview layout. It also contains the shared conditional for B. |
 | M09-B | `08be47db` | Route B | Depends on M09-A's shared conditional and autoplay showcase. |
+| M09-sizing | `d30e7a6f` | Stabilize tablet/mobile scene height | Depends on M04-autoplay styles; reverse before removing those styles. |
 
 The IDs describe checkpoint work only; no gallery replacement, production AI demo,
 product page, pricing claim, navigation, translation rollout or M05–M16
@@ -49,8 +50,8 @@ separate Phase 1 enforcement is deployed and verified.
 
 For placement previews, remove B with `git revert 08be47db`. To remove both
 placements and the added shared implementation, reverse in order:
-`git revert 08be47db 8657a735 6b4557d8 657d816e`; reapply in reverse dependency
-order with `git cherry-pick 657d816e 6b4557d8 8657a735 08be47db`. Keep this
+`git revert d30e7a6f 08be47db 8657a735 6b4557d8 657d816e`; reapply in reverse dependency
+order with `git cherry-pick 657d816e 6b4557d8 8657a735 08be47db d30e7a6f`. Keep this
 manifest in sync. This sequence has not been rehearsed in a separate worktree.
 
 To remove only the full-homepage review fixture on a clean branch, use
