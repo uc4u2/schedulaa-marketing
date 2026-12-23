@@ -1,0 +1,11 @@
+.premium-unified { margin:112px 24px 0; border-radius:40px; overflow:hidden; background-color:#173b72; background-image:radial-gradient(ellipse at 8% 82%,#64c5d8,transparent 49%),radial-gradient(ellipse at 92% 88%,#ffac83,transparent 48%),radial-gradient(ellipse at 85% 28%,#786dd6aa,transparent 53%),linear-gradient(155deg,#142e59 2%,#245fa9 55%,#5ca5c7); }
+.premium-unified:has(.oc-website),.premium-unified:has(.oc-booking),.premium-unified:has(.oc-payments),.premium-unified:has(.oc-team) { background-color:#173b72; }
+.premium-unified .placement-hero { padding-top:55px; }
+.premium-unified .placement-hero h1 { color:white; font-size:clamp(44px,5vw,70px); font-weight:600; letter-spacing:-.025em; }
+.premium-unified .b2-gradient-text { background:linear-gradient(100deg,#c7f2ff,#ffe4a3); background-clip:text; -webkit-text-fill-color:transparent; }
+.premium-unified .placement-hero p { color:#fff; font-size:19px; max-width:850px; }
+.premium-unified .oc-shell { max-width:1180px; }
+.premium-unified .oc-nav-item:not(.active) { color:#fff; }
+.premium-unified .oc-nav-icon { transform:scale(1.08); }
+.premium-unified .oc-section { background:transparent; }
+@media(max-width:700px) { .premium-unified { margin:88px 10px 0; border-radius:26px; }.premium-unified .placement-hero { padding-top:38px; }.premium-unified .placement-hero h1 { font-size:clamp(36px,9vw,46px); }.premium-unified .placement-hero p { font-size:15px; }.premium-unified .oc-nav-item:not(.active) { color:#fff; } }
