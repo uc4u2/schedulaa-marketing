@@ -86,6 +86,8 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     id: "product",
     titleKey: "product",
     links: [
+      { id: "product-ai-assistant", href: "/ai-assistant", label: "AI Assistant" },
+      { id: "product-client-360", href: "/marketing/clients-360", label: "Client 360" },
       { id: "product-features", href: "/features", labelKey: "features" },
       { id: "product-workforce", href: "/workforce", labelKey: "workforce" },
       { id: "product-booking", href: "/booking", labelKey: "booking" },

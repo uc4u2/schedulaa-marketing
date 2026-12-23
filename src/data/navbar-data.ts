@@ -46,14 +46,15 @@ export const PRODUCT_MENU_LINKS: NavbarLinkItem[] = [
   { id: 'ai-assistant', href: '/ai-assistant', labelKey: 'features' },
   { id: 'website-builder', href: '/website-builder', labelKey: 'websiteBuilder' },
   { id: 'booking', href: '/booking', labelKey: 'booking' },
-  { id: 'business-finance-invoices', href: '/business-finance/invoices', labelKey: 'invoicesEstimates' },
-  { id: 'workforce', href: '/workforce', labelKey: 'workforce' },
   { id: 'commerce', href: '/commerce', labelKey: 'commerce' },
-  { id: 'features', href: '/features', labelKey: 'features' },
-  { id: 'marketing', href: '/marketing', labelKey: 'marketing' },
+  { id: 'business-finance-invoices', href: '/business-finance/invoices', labelKey: 'invoicesEstimates' },
   { id: 'business-finance', href: '/business-finance', labelKey: 'businessFinance' },
+  { id: 'client-360', href: '/marketing/clients-360', labelKey: 'marketing' },
+  { id: 'marketing', href: '/marketing', labelKey: 'marketing' },
+  { id: 'workforce', href: '/workforce', labelKey: 'workforce' },
   { id: 'payroll', href: '/payroll', labelKey: 'payroll' },
   { id: 'mobile-app', href: '/mobile-app', labelKey: 'mobileApp' },
+  { id: 'features', href: '/features', labelKey: 'features' },
 ];
 
 export const RESOURCES_MENU_LINKS: NavbarLinkItem[] = [

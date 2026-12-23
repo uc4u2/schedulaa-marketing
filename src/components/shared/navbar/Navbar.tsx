@@ -41,6 +41,11 @@ type LocaleMeta = {
 };
 
 const PRODUCT_MENU_META: Record<string, MegaMenuMeta> = {
+  'client-360': {
+    description: 'Bring customer appointments and business activity together.',
+    iconClassName: 'bg-rose-50 text-rose-600',
+    icon: <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>,
+  },
   'ai-assistant': {
     description: 'Connect your AI assistant to supported business workflows.',
     iconClassName: 'bg-violet-50 text-violet-600',
@@ -332,7 +337,7 @@ function MenuPanel({ open, links, locale, close, kind }: MenuPanelProps) {
             </span>
             <span className="flex min-w-0 flex-1 items-start justify-between gap-3">
               <span className="min-w-0">
-                <span className="block text-lg font-semibold leading-6 text-secondary dark:text-accent">{item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : t(item.labelKey)}</span>
+                <span className="block text-lg font-semibold leading-6 text-secondary dark:text-accent">{item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : item.id === 'client-360' ? 'Client 360' : t(item.labelKey)}</span>
                 <span className="mt-1 block text-sm leading-6 text-secondary/55 dark:text-accent/55">
                   {meta[item.id]?.description || ''}
                 </span>
@@ -918,7 +923,7 @@ const Navbar = () => {
               className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-background-3 dark:hover:bg-background-7"
               onClick={() => setOpen(false)}
             >
-              {item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : t(item.labelKey)}
+              {item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : item.id === 'client-360' ? 'Client 360' : t(item.labelKey)}
             </Link>
           ))}
 
