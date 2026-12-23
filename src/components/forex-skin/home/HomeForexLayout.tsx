@@ -1,6 +1,7 @@
 import About from '@/vendor-forex/src/components/home/About';
 import Blog from '@/vendor-forex/src/components/home/Blog';
 import EditorialGuides from '@/components/marketing/EditorialGuides';
+import CustomerJourney from '@/components/marketing/CustomerJourney';
 import Clients from '@/vendor-forex/src/components/home/Clients';
 import Contact from '@/vendor-forex/src/components/home/Contact';
 import CTA from '@/vendor-forex/src/components/home/CTA';
@@ -213,6 +214,7 @@ export default function HomeForexLayout({ locale }: Props) {
     <main>
       {locale === 'en' ? <PremiumHero locale={locale} /> : <Hero source={source} locale={locale} />}
       {locale === 'en' ? <div className="placement-integrations b2-integrations"><p className="b2-integrations-title">Works with the tools you already use.</p><Clients locale={locale} /></div> : <Clients locale={locale} />}
+      {locale === 'en' && <CustomerJourney />}
       <section className="py-12 md:py-16">
         <div className="main-container">
           <article className="overflow-hidden rounded-[28px] border border-stroke-2 bg-white shadow-[0_20px_65px_rgba(15,23,42,0.08)] dark:border-stroke-7 dark:bg-background-8">
