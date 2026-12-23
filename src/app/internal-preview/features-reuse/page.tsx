@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import FeaturesModernPreview from "@/components/marketing-preview/FeaturesModernPreview";
-import B2FloatingControls from "@/components/marketing-preview/B2FloatingControls";
+import FeaturesModernPreview from "@/components/marketing/FeaturesLanding";
+import B2FloatingControls from "@/components/marketing/showcase/ShowcaseFloatingControls";
 import "../[variant]/preview.css";
-import "../c/showcase.css";
-import "../d/showcase.css";
-import "../d2/showcase.css";
-import "../homepage/showcase.css";
-import "../placement.css";
-import "../payment-scene.css";
-import "../homepage-b2/showcase.css";
-import "./features.css";
+import "@/styles/marketing-showcase/base.css";
+import "@/styles/marketing-showcase/muse.css";
+import "@/styles/marketing-showcase/inset.css";
+import "@/styles/marketing-showcase/home.css";
+import "@/styles/marketing-showcase/placement.css";
+import "@/styles/marketing-showcase/payment.css";
+import "@/styles/marketing-showcase/b2.css";
+import "@/styles/marketing-showcase/features.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Features Hero reuse preview", robots: { index: false, follow: false } };

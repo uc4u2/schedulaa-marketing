@@ -9,7 +9,8 @@ import Hero from '@/vendor-forex/src/components/home/Hero';
 import Pricing from '@/vendor-forex/src/components/home/Pricing';
 import HomepageShowcase from '@/components/marketing-preview/HomepageShowcase';
 import PlacementShowcase from '@/components/marketing-preview/PlacementShowcase';
-import B2Showcase from '@/components/marketing-preview/B2Showcase';
+import B2Showcase from '@/components/marketing/showcase/ProductShowcase';
+import PremiumHero from '@/components/marketing/PremiumHero';
 import Services from '@/vendor-forex/src/components/home/Services';
 import Steps from '@/vendor-forex/src/components/home/Steps';
 import { getLandingSource } from '@/legacy-content/features/getLandingSource';
@@ -214,8 +215,8 @@ export default function HomePreviewLayout({ locale, placement }: Props) {
   const returnTo = marketingReturnTo(locale, '/');
   return (
     <main>
-      {placement === 'b' || isB2 ? (
-        <div className={`placement-unified ${isB2 ? 'b2-unified' : ''} ${placement === 'b2-premium' ? 'premium-unified' : ''}`}>
+      {placement === 'b2-premium' ? <PremiumHero locale={locale} /> : placement === 'b' || isB2 ? (
+        <div className={`placement-unified ${isB2 ? 'b2-unified' : ''}`}>
           <div className="placement-hero">
             <h1>Bring your business online.<br /><span className={isB2 ? 'b2-gradient-text' : undefined}>Run it with AI.</span></h1>
             <p>Build your website, take bookings, sell products, get paid and manage your team — all in one place.</p>

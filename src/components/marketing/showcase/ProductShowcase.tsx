@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import PaymentScene from "./PaymentScene";
+import { isKeyboardFocus, shouldSuspendPlayback } from './playbackPolicy';
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Scene = "assistant" | "website" | "booking" | "payments" | "team";
@@ -23,7 +24,7 @@ const scenes: {
     label: "AI Assistant",
     title: "Just ask AI.",
     body: "Want to add a service, update your website or schedule your team? Ask your AI assistant to do it for you. You’re always in control.",
-    href: "/en/features",
+    href: "/en/ai-assistant",
   },
   {
     id: "website",
@@ -127,7 +128,7 @@ function Avatar({ number, name }: { number: number; name: string }) {
   );
 }
 
-function AssistantScene() {
+export function AssistantScene() {
   return (
     <div className="muse-art" role="img" aria-label="A fictional service is prepared and approved for activation">
       <div className="muse-ring muse-ring-one" /><div className="muse-ring muse-ring-two" />
@@ -390,7 +391,7 @@ export default function B2Showcase({ compact = false }: { compact?: boolean }) {
     return () => { animation.onfinish = null; animation.cancel(); timer.current = null; };
   }, [selected, run, reduced]);
 
-  const suspended = paused || focused || touching || hidden || !visible || reduced;
+  const suspended = shouldSuspendPlayback({ paused, keyboardFocused: focused, touching, hidden, visible, reduced });
   useEffect(() => {
     if (!timer.current) {return;}
     if (suspended) {timer.current.pause();} else {timer.current.play();}
@@ -418,7 +419,7 @@ export default function B2Showcase({ compact = false }: { compact?: boolean }) {
         data-enhanced={enhanced}
         data-paused={suspended}
         style={{ '--story-duration': `${sceneTiming[selected].story}ms` } as React.CSSProperties}
-        onFocusCapture={(event) => setFocused(event.target.matches(':focus-visible'))}
+        onFocusCapture={(event) => setFocused(isKeyboardFocus(event.target))}
         onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) {setFocused(false);} }}
         aria-label="Explore Schedulaa workflows"
         onTouchStart={(event) => {

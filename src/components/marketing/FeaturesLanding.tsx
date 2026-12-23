@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Hero from '@/vendor-forex/src/components/home/Hero';
-import B2Showcase from './B2Showcase';
+import B2Showcase from '@/components/marketing/showcase/ProductShowcase';
 import { SEARCH_INTENT_MAP } from '@/lib/seo/searchIntentMap';
 import { withLocalePath } from '@/utils/locale';
 

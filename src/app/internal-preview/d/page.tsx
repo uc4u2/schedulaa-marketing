@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import OptionD from "@/components/marketing-preview/OptionD";
-import "../c/showcase.css";
-import "./showcase.css";
+import "@/styles/marketing-showcase/base.css";
+import "@/styles/marketing-showcase/muse.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
