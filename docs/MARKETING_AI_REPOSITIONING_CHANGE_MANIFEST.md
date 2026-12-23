@@ -114,3 +114,10 @@ do not blindly revert one dependent commit on a shared branch.
 - `ef43e3c0`: reuse floating-control protection on the Features preview. `b8e32a14` restores the existing search-intent links in that preview.
 - Revert the Features preview in dependency order: `git revert b8e32a14 ef43e3c0 e8ad9f16`. Revert `66e5fb0e` afterward only if also rolling back the B2 refinements.
 - Previews do not establish localization, SEO-content parity, provider compatibility or production readiness. See `FEATURES_MODERNIZATION_CAPABILITY_REVIEW.md` before any publication.
+
+## Pacing and premium preview checkpoint
+
+- `93578f65` updates only the B2 showcase timing and interaction policy. The original Muse and earlier D previews are not retimed. Revert with `git revert 93578f65` after reverting dependent preview commits if necessary.
+- `ab771513` introduces the isolated Premium Hero preview. `c34728c2` adds its independent preview-only navigation experiment; revert navigation first, then the Hero.
+- `a2aa4500` and `523b9add` add and refine the independent Features preview. Revert `523b9add` before `a2aa4500`.
+- Playback, signup and Hero-art review are recorded in `MARKETING_PREVIEW_PACING_AND_SIGNUP_REVIEW.md`. All preview routes remain noindex and disabled without the local preview flag.
