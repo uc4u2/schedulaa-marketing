@@ -28,7 +28,7 @@ note until a real demonstration is implemented.
 | M02 | `e2d22a7c` | Preview supporting copy, CTA, gated routes | Depends on M01 and M04. Route currently provides both Hero and product previews. |
 | M04 | `3cdd0cee` | Formatting, keyboard-accessible workflow controls | Depends on the preview route and M04 assets. |
 | M02 | `89bd58c5` | Hero preview contrast/alignment and compact mobile visual | Touches both Hero and M04 styles; reverse by path if retaining one side. |
-| M04 | `2ffa9643` | Return an explicit 404 for disabled preview routes | Independent fail-closed middleware guard for the preview path. |
+| M04 | `2ffa9643`, reverted by `1bd3f983` | Attempted explicit 404 for disabled previews | Removed after the production-style build showed the existing root middleware was not active. |
 
 The IDs describe checkpoint work only; no gallery replacement, AI demo,
 product page, pricing claim, navigation, translation rollout or M05–M16
@@ -38,10 +38,10 @@ separate Phase 1 enforcement is deployed and verified.
 
 ## Reversal and reapplication
 
-The full reverse sequence was tested in `/tmp/schedulaa-marketing-ai-rollback-check`:
+The code reversal was tested in `/tmp/schedulaa-marketing-ai-rollback-final` before the middleware attempt was reverted. On the present branch the middleware change and its revert cancel, so the equivalent reversal is:
 
 ```sh
-git revert --no-commit 2ffa9643 89bd58c5 3cdd0cee e2d22a7c 8ccbafcb e1f64e3d
+git revert --no-commit 89bd58c5 3cdd0cee e2d22a7c 8ccbafcb e1f64e3d
 git diff --cached --quiet marketing-before-ai-repositioning-20261223 -- . ':(exclude)docs/MARKETING_AI_REPOSITIONING_CHANGE_MANIFEST.md'
 ```
 
@@ -49,7 +49,12 @@ The resulting code tree matched the verified baseline (the handoff document is
 intentionally retained). In the same isolated check,
 reapplying only the M04 component and style paths preserved the original Hero,
 showcase and gallery. Reapply this checkpoint to the exact baseline with
-`git cherry-pick e1f64e3d 8ccbafcb e2d22a7c 3cdd0cee 89bd58c5 2ffa9643` in order.
+`git cherry-pick e1f64e3d 8ccbafcb e2d22a7c 3cdd0cee 89bd58c5` in order.
+
+When the flag is absent, the local production-style build returned a no-index
+not-found shell with HTTP 200; the preview content was not present. Explicit
+404 status remains a release-hardening item. Do not activate or change the
+site-wide locale middleware merely to correct this isolated preview route.
 
 Selective reversal is **not yet a set of independent one-click reverts**:
 M02's route connects both concepts to the Hero preview, and `89bd58c5` mixes
