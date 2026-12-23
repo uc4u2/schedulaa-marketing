@@ -359,6 +359,7 @@ function MenuPanel({ open, links, locale, close, kind }: MenuPanelProps) {
 const Navbar = () => {
   const t = useTranslations('navbar');
   const pathname = usePathname() || '/';
+  const premiumPreview = pathname.endsWith('/internal-preview/homepage-b2-premium');
   const locale = detectLocaleFromPath(pathname);
   const returnTo = marketingReturnTo(locale, stripLocalePrefix(pathname, locale) || '/');
   const bookDemoHref =
@@ -379,7 +380,7 @@ const Navbar = () => {
   })();
   const bookDemoLabel =
     {
-      en: 'Book demo',
+      en: premiumPreview ? 'Book a Demo' : 'Book demo',
       fa: 'رزرو دمو',
       ru: 'Записаться на демо',
       zh: '预约演示',
@@ -621,6 +622,7 @@ const Navbar = () => {
               <MenuPanel open={productOpen} links={PRODUCT_MENU_LINKS} locale={locale} close={() => setProductOpen(false)} kind="product" />
             </li>
 
+            {premiumPreview && <li><Link href={withLocalePath('/industries', locale)} className="rounded-full px-4 py-2.5 text-secondary/70 hover:bg-slate-100">Solutions</Link></li>}
             <li
               className="relative cursor-pointer py-2.5"
               onMouseEnter={() => {
@@ -662,7 +664,7 @@ const Navbar = () => {
         </nav>
 
         <div className="hidden items-center gap-2 xl:flex">
-          {DASHBOARD_LINKS.map((item) => (
+          {!premiumPreview && DASHBOARD_LINKS.map((item) => (
             <a
               key={item.id}
               href={buildAppUrl(item.href, { returnTo })}
@@ -792,7 +794,13 @@ const Navbar = () => {
             </div>
           </div>
 
-          {AUTH_LINKS.map((item) => (
+          {premiumPreview && <details className="relative rounded-[18px] border border-slate-200 bg-white text-secondary" onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus(); } }}>
+            <summary className="cursor-pointer list-none px-5 py-4 font-medium">Log In <span aria-hidden="true">⌄</span></summary>
+            <div className="absolute right-0 top-full mt-2 min-w-[210px] rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+              {[AUTH_LINKS[0], ...DASHBOARD_LINKS].map(item => <a key={item.id} className="block rounded-lg px-3 py-2 hover:bg-slate-100 focus:bg-slate-100" href={buildAppUrl(item.href, { returnTo })}>{t(item.labelKey)}</a>)}
+            </div>
+          </details>}
+          {AUTH_LINKS.filter(item => !premiumPreview || item.id !== 'login').map((item) => (
             <a
               key={item.id}
               href={buildAppUrl(item.href, { returnTo })}
@@ -818,7 +826,7 @@ const Navbar = () => {
             >
               {item.id === 'start-free' ? (
                 <span className="inline-flex min-h-[52px] items-center justify-center rounded-[18px] bg-[#111827] px-6 text-white">
-                  {t(item.labelKey)}
+                  {premiumPreview && item.id === 'start-free' ? 'Start Free' : t(item.labelKey)}
                 </span>
               ) : (
                 t(item.labelKey)
