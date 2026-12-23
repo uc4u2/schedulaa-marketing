@@ -3,6 +3,7 @@ import { getBusinessFinanceInvoicesCopy } from '@/components/business-finance-in
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { getServerLocale } from '@/utils/serverLocale';
 import type { Metadata } from 'next';
+import WorkflowVisual from '@/components/marketing/showcase/WorkflowVisual';
 
 const SITE_URL = 'https://www.schedulaa.com';
 
@@ -39,7 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function BusinessFinanceInvoicesRoute() {
-  return <BusinessFinanceInvoicesPage />;
+export default async function BusinessFinanceInvoicesRoute() {
+  const locale = await getServerLocale();
+  return <><BusinessFinanceInvoicesPage />{locale === 'en' && <section className="main-container pb-20" aria-label="Estimate to payment illustration"><div className="mx-auto max-w-3xl"><WorkflowVisual scene="payments" /></div></section>}</>;
 }
 

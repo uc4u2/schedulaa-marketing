@@ -10,6 +10,7 @@ import { buildAppUrl, marketingReturnTo } from '@/utils/appLinks';
 import type { TutorialModule } from '@/data/tutorials/tutorialCatalog';
 import Image from 'next/image';
 import websiteBuilderImg from '@public/images/marketing/website-builder-editor.png';
+import WorkflowVisual from '@/components/marketing/showcase/WorkflowVisual';
 
 type BuilderPage = {
   hero: {
@@ -97,6 +98,7 @@ export default function WebsiteBuilderAiApplicationLayout({
                 </div>
               </div>
               <article className="relative overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.04] p-3 shadow-[0_24px_52px_rgba(0,0,0,0.18)] backdrop-blur-md">
+                {locale === 'en' ? <WorkflowVisual scene="website" /> :
                 <div className="rounded-[20px] border border-white/8 bg-[#091120] p-3">
                   <Image
                     src={websiteBuilderImg}
@@ -105,6 +107,7 @@ export default function WebsiteBuilderAiApplicationLayout({
                     priority
                   />
                 </div>
+                }
               </article>
             </div>
           </AnimatedSection>

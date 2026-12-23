@@ -29,7 +29,7 @@ const scenes: {
   {
     id: "website",
     label: "Website Builder",
-    title: "Describe your business. See your website come to life.",
+    title: "Bring your website to life.",
     body: "Build a professional website for your services and products. Ask your AI assistant to help prepare content updates, then review them before publishing.",
     href: "/en/website-builder",
   },
@@ -149,7 +149,7 @@ export function AssistantScene() {
   );
 }
 
-function WebsiteScene() {
+export function WebsiteScene() {
   return <div className="website-art" role="img" aria-label="Illustration of a landscaping website prepared for review">
     <div className="website-request"><Image src="/images/marketing/muse-website-preview/owner-male.webp" alt="" width={88} height={88}/><span>Create a modern website for my landscaping business.</span></div>
     <div className="website-processing">✦ &nbsp; Preparing your website <b>•••</b></div>
@@ -164,7 +164,7 @@ function WebsiteScene() {
   </div>;
 }
 
-function BookingScene() {
+export function BookingScene() {
   return (
     <div
       className="oc-art oc-book-art"
@@ -228,7 +228,7 @@ function BookingScene() {
   );
 }
 
-function TeamScene() {
+export function TeamScene() {
   return (
     <div
       className="oc-art oc-team-art"

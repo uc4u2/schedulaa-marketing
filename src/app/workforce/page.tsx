@@ -7,6 +7,7 @@ import { getServerLocale } from '@/utils/serverLocale';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { withLocalePath } from '@/utils/locale';
+import WorkflowVisual from '@/components/marketing/showcase/WorkflowVisual';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getServerLocale();
@@ -28,6 +29,7 @@ export default async function WorkforcePage() {
       routePath="/workforce"
       afterHero={
         <>
+          {locale === 'en' && <section className="main-container pb-16"><div className="mx-auto max-w-3xl"><WorkflowVisual scene="team" /></div></section>}
           <section className="pb-16 md:pb-20">
             <div className="main-container">
               <div className="rounded-[24px] bg-white p-6 shadow-2 dark:bg-background-8 md:p-8">

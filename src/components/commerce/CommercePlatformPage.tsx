@@ -10,6 +10,8 @@ import PageShell from '@/components/shared/layout/PageShell';
 import AnimatedSection from '@/components/shared/motion/AnimatedSection';
 import StaggerGrid from '@/components/shared/motion/StaggerGrid';
 import { AppLocale, withLocalePath } from '@/utils/locale';
+import CommerceVisual from '@/components/marketing/CommerceVisual';
+import '@/components/marketing/commerce-visual.css';
 
 type CommercePlatformPageProps = {
   locale: AppLocale;
@@ -45,6 +47,7 @@ export default function CommercePlatformPage({ locale }: CommercePlatformPagePro
       </Script>
       <AnimatedSection>
         <section className="premium-card rounded-[24px] p-8 dark:border-stroke-7 dark:bg-background-8 md:p-12">
+          <div className={locale === 'en' ? 'grid items-center gap-8 lg:grid-cols-2' : ''}><div>
           <p className="badge badge-yellow-v2">{copy.hero.badge}</p>
           <h1 className="mt-5 max-w-[860px]">
             {copy.hero.title}
@@ -66,6 +69,7 @@ export default function CommercePlatformPage({ locale }: CommercePlatformPagePro
               {copy.hero.demo}
             </Link>
           </div>
+          </div>{locale === 'en' && <CommerceVisual />}</div>
         </section>
       </AnimatedSection>
 

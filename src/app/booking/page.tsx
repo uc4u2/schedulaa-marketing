@@ -3,6 +3,7 @@ import { getBookingSource } from '@/legacy-content/booking/getBookingSource';
 import { getServerLocale } from '@/utils/serverLocale';
 import { bookingMetadata } from '@/lib/seo/bookingMetadata';
 import type { Metadata } from 'next';
+import WorkflowVisual from '@/components/marketing/showcase/WorkflowVisual';
 
 export const metadata: Metadata = bookingMetadata;
 
@@ -47,5 +48,5 @@ export default async function BookingPage() {
     ],
   };
 
-  return <FeatureStyleContentPage config={page} routePath="/booking" />;
+  return <FeatureStyleContentPage config={page} routePath="/booking" afterHero={locale === 'en' ? <section className="main-container pb-16"><div className="mx-auto max-w-3xl"><WorkflowVisual scene="booking" /></div></section> : null} />;
 }

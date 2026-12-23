@@ -1,0 +1,3 @@
+export default function CommerceVisual() {
+  return <div className="commerce-visual" role="img" aria-label="Illustration of preparing a product order for shipping"><div className="commerce-order"><span>ORDER #1048</span><strong>Ready to fulfill</strong><div className="commerce-product"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="13" y="9" width="22" height="31" rx="6" fill="#d59d73"/><path d="M19 9V5h10v4M17 24h14" stroke="#80573b" strokeWidth="2"/></svg><div><b>Botanical body oil</b><small>1 item · $32.00</small></div></div><div className="commerce-line"><span>Shipping</span><b>Rate selected</b></div><div className="commerce-label">✓ &nbsp; Shipping label ready</div></div><div className="commerce-inventory">Inventory <b>In stock</b></div></div>;
+}
