@@ -12,6 +12,7 @@ export const toLocalePath = (locale: Locale, path: string) => {
 export const STATIC_ROUTES = [
   '/',
   '/features',
+  '/ai-assistant',
   '/platform',
   '/about',
   '/workforce',

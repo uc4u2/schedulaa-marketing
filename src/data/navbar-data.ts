@@ -43,6 +43,7 @@ export type NavbarLocaleOption = {
 };
 
 export const PRODUCT_MENU_LINKS: NavbarLinkItem[] = [
+  { id: 'ai-assistant', href: '/ai-assistant', labelKey: 'features' },
   { id: 'website-builder', href: '/website-builder', labelKey: 'websiteBuilder' },
   { id: 'booking', href: '/booking', labelKey: 'booking' },
   { id: 'business-finance-invoices', href: '/business-finance/invoices', labelKey: 'invoicesEstimates' },

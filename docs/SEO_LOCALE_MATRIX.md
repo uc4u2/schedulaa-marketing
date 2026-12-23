@@ -7,6 +7,7 @@ This matrix records whether the visible route content has a real locale-specific
 | Route | EN | FA | FR | RU | ES | DE | ZH | AR | PT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `/features` | Y | N | N | N | N | N | N | N | N |
+| `/ai-assistant` | Y | N | N | N | N | N | N | N | N |
 | `/workforce` | Y | Y | N | Y | N | N | Y | N | N |
 | `/marketing` | Y | Y | N | Y | N | N | Y | N | N |
 | `/payroll` | Y | Y | N | Y | N | N | Y | N | N |

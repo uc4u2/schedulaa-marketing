@@ -41,6 +41,11 @@ type LocaleMeta = {
 };
 
 const PRODUCT_MENU_META: Record<string, MegaMenuMeta> = {
+  'ai-assistant': {
+    description: 'Connect your AI assistant to supported business workflows.',
+    iconClassName: 'bg-violet-50 text-violet-600',
+    icon: <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z" strokeLinejoin="round"/></svg>,
+  },
   features: {
     description: 'See the full platform for websites, bookings, invoices, payments, staffing, and service operations.',
     iconClassName: 'bg-blue-50 text-blue-600',
@@ -259,6 +264,7 @@ const LOCALE_META: Record<AppLocale, LocaleMeta> = {
   ar: { display: 'العربية' },
   pt: { display: 'Português' },
 };
+const AI_ASSISTANT_LABELS: Record<AppLocale, string> = { en:'AI Assistant', fa:'دستیار هوش مصنوعی', ru:'ИИ-ассистент', zh:'AI 助手', es:'Asistente de IA', fr:'Assistant IA', de:'KI-Assistent', ar:'مساعد الذكاء الاصطناعي', pt:'Assistente de IA' };
 
 function LocaleFlag({ code, className = '' }: { code: AppLocale; className?: string }) {
   const common = `relative inline-flex overflow-hidden rounded-[5px] border border-black/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.55)] ${className}`;
@@ -326,7 +332,7 @@ function MenuPanel({ open, links, locale, close, kind }: MenuPanelProps) {
             </span>
             <span className="flex min-w-0 flex-1 items-start justify-between gap-3">
               <span className="min-w-0">
-                <span className="block text-lg font-semibold leading-6 text-secondary dark:text-accent">{t(item.labelKey)}</span>
+                <span className="block text-lg font-semibold leading-6 text-secondary dark:text-accent">{item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : t(item.labelKey)}</span>
                 <span className="mt-1 block text-sm leading-6 text-secondary/55 dark:text-accent/55">
                   {meta[item.id]?.description || ''}
                 </span>
@@ -912,7 +918,7 @@ const Navbar = () => {
               className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-background-3 dark:hover:bg-background-7"
               onClick={() => setOpen(false)}
             >
-              {t(item.labelKey)}
+              {item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : t(item.labelKey)}
             </Link>
           ))}
 
