@@ -33,17 +33,17 @@ No backend behavior is changed by these previews.
 ## Local validation notes
 
 A real-time cycle observed AI → Website → Booking → Team → AI at roughly
-0, 13.5, 27.1, 35.7 and 44.3 seconds. The recording was taken before a
-follow-up change increasing the visibility threshold from 12% to 30%; the
+0, 13.5, 27.1, 35.7 and 44.3 seconds. The recording was taken before follow-up
+changes increasing the visibility threshold from 12% to 30% and stabilizing
+the tablet/mobile panel heights; the
 showcase was fully visible during the recording. The hidden-tab test simulated
 the browser visibility event and is not a real background-tab performance test.
 
 Four fresh local headless-browser loads per route at 1366×768, cache disabled,
 third-party requests blocked, no network/CPU throttling: median LCP was
-approximately 178 ms for the current homepage, 238 ms for A and 188 ms for B;
+approximately 212 ms for the current homepage, 228 ms for A and 170 ms for B;
 initial observed CLS was zero for all; median encoded resource bytes were
-approximately 985,502, 945,537 and 683,335 respectively, including encoded JS
-of 373,653, 349,066 and 349,066 bytes. These measurements preceded a small
-visibility-threshold and unchanged-default-layout adjustment; they are local
+approximately 985,503, 945,569 and 683,368 respectively, including encoded JS
+of 373,654, 349,073 and 349,073 bytes. These measurements are local
 directional evidence, not Lighthouse or field metrics, and do not measure
 animation frame rates or layout shift through an entire cycle.
