@@ -316,6 +316,22 @@ function MenuPanel({ open, links, locale, close, kind }: MenuPanelProps) {
   const meta = kind === 'product' ? PRODUCT_MENU_META : RESOURCES_MENU_META;
   const footerHref = kind === 'product' ? '/features' : '/docs';
   const footerLabel = kind === 'product' ? 'View all product surfaces' : 'View all resources';
+  const groups = [
+    ['AI Assistant', ['ai-assistant']],
+    ['Website & Booking', ['website-builder', 'booking']],
+    ['Commerce & Shipping', ['commerce']],
+    ['Payments & Finance', ['business-finance-invoices', 'business-finance']],
+    ['Customers & Marketing', ['client-360', 'marketing']],
+    ['Team & Payroll', ['workforce', 'payroll', 'mobile-app', 'features']],
+  ] as const;
+
+  const menuItem = (item: NavbarLinkItem) => (
+    <Link key={item.href} href={withLocalePath(item.href, locale)} onClick={close}
+      className="group flex items-start gap-3 rounded-2xl border border-transparent px-3 py-3 transition hover:border-stroke-2 hover:bg-background-3/65 dark:hover:border-stroke-7 dark:hover:bg-background-7/80">
+      <span className={cn('mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl', meta[item.id]?.iconClassName || 'bg-slate-100 text-slate-700')}>{meta[item.id]?.icon}</span>
+      <span className="min-w-0"><span className="block text-base font-semibold leading-6 text-secondary dark:text-accent">{item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : item.id === 'client-360' ? 'Client 360' : t(item.labelKey)}</span><span className="mt-1 block text-sm leading-5 text-secondary/70 dark:text-accent/70">{meta[item.id]?.description || ''}</span></span>
+    </Link>
+  );
 
   return (
     <div
@@ -324,33 +340,7 @@ function MenuPanel({ open, links, locale, close, kind }: MenuPanelProps) {
         open ? 'block' : 'hidden',
       )}
     >
-      <div className="grid gap-2 p-4 md:grid-cols-2 xl:grid-cols-3">
-        {links.map((item) => (
-          <Link
-            key={item.href}
-            href={withLocalePath(item.href, locale)}
-            onClick={close}
-            className="group flex items-start gap-4 rounded-2xl border border-transparent px-4 py-4 transition hover:border-stroke-2 hover:bg-background-3/65 dark:hover:border-stroke-7 dark:hover:bg-background-7/80"
-          >
-            <span className={cn('mt-0.5 flex size-13 shrink-0 items-center justify-center rounded-2xl', meta[item.id]?.iconClassName || 'bg-slate-100 text-slate-700')}>
-              {meta[item.id]?.icon}
-            </span>
-            <span className="flex min-w-0 flex-1 items-start justify-between gap-3">
-              <span className="min-w-0">
-                <span className="block text-lg font-semibold leading-6 text-secondary dark:text-accent">{item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : item.id === 'client-360' ? 'Client 360' : t(item.labelKey)}</span>
-                <span className="mt-1 block text-sm leading-6 text-secondary/55 dark:text-accent/55">
-                  {meta[item.id]?.description || ''}
-                </span>
-              </span>
-              <span className="mt-2 shrink-0 text-primary transition group-hover:translate-x-1">
-                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-5-5 5 5-5 5" />
-                </svg>
-              </span>
-            </span>
-          </Link>
-        ))}
-      </div>
+      {kind === 'product' && locale === 'en' ? <div className="grid max-h-[70vh] gap-3 overflow-y-auto p-5 md:grid-cols-2 xl:grid-cols-3">{groups.map(([title, ids]) => <div key={title}><p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-secondary/65">{title}</p>{links.filter((item) => (ids as readonly string[]).includes(item.id)).map(menuItem)}</div>)}</div> : <div className="grid max-h-[70vh] gap-2 overflow-y-auto p-4 md:grid-cols-2 xl:grid-cols-3">{links.map(menuItem)}</div>}
       <div className="border-t border-stroke-2 px-6 py-4 dark:border-stroke-7">
         <Link
           href={withLocalePath(footerHref, locale)}
