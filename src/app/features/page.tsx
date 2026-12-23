@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: 'Service Business Software: Booking, Invoices & Dispatch | Schedulaa',
   description:
     'Connect your website, online booking, Client 360, estimates, invoices, work orders, dispatch and staff operations in one service-business platform.',
+  alternates: { canonical: 'https://www.schedulaa.com/en/features', languages: { en: 'https://www.schedulaa.com/en/features' } },
   openGraph: {
     title: 'Service Business Software: Booking, Invoices & Dispatch | Schedulaa',
     description:

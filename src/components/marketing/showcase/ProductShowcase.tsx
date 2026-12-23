@@ -30,7 +30,7 @@ const scenes: {
     id: "website",
     label: "Website Builder",
     title: "Describe your business. See your website come to life.",
-    body: "Create a professional website with AI, showcase your services, sell products and accept bookings online. Make changes anytime, simply by asking.",
+    body: "Build a professional website for your services and products. Ask your AI assistant to help prepare content updates, then review them before publishing.",
     href: "/en/website-builder",
   },
   {
@@ -44,7 +44,7 @@ const scenes: {
     id: "payments",
     label: "Payments & Invoicing",
     title: "Get paid faster.",
-    body: "Turn estimates into invoices, send payment links and collect payments online or in person with Tap to Pay. Track every payment in one place.",
+    body: "Turn estimates into invoices and share payment links. Schedulaa also supports in-person payments through its mobile tools.",
     href: "/en/business-finance/invoices",
   },
   {

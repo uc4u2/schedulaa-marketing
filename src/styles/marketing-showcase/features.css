@@ -5,7 +5,7 @@
 .features-modern-nav a { white-space:nowrap; color:#47576c; font-size:14px; font-weight:600; }
 .features-modern-nav a:hover,.features-modern-nav a:focus-visible { color:#ee6b2e; text-decoration:underline; }
 .features-modern-intro { max-width:900px; text-align:center; margin:auto; padding:100px 24px 32px; }
-.features-modern-intro p,.features-modern-copy > p { color:#d25d28; font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:.12em; }
+.features-modern-intro p,.features-modern-copy > p { color:#984015; font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:.12em; }
 .features-modern-intro h2,.features-modern-copy h2,.features-modern-end h2 { color:#15243b; letter-spacing:-.025em; }
 .features-modern-intro h2 { font-size:clamp(35px,4vw,52px); margin:14px 0; }
 .features-modern-intro span { color:#526276; font-size:18px; line-height:1.6; }
