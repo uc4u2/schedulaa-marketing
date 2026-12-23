@@ -3,6 +3,14 @@ import HomeForexLayout from '@/components/forex-skin/home/HomeForexLayout';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { AppLocale } from '@/utils/locale';
 import { getServerLocale } from '@/utils/serverLocale';
+import '@/styles/marketing-showcase/base.css';
+import '@/styles/marketing-showcase/muse.css';
+import '@/styles/marketing-showcase/inset.css';
+import '@/styles/marketing-showcase/home.css';
+import '@/styles/marketing-showcase/placement.css';
+import '@/styles/marketing-showcase/payment.css';
+import '@/styles/marketing-showcase/b2.css';
+import '@/styles/marketing-showcase/premium.css';
 
 const metadataByLocale: Partial<Record<AppLocale, { title: string; description: string }>> = {
   en: {

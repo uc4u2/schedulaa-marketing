@@ -6,6 +6,7 @@ import Contact from '@/vendor-forex/src/components/home/Contact';
 import CTA from '@/vendor-forex/src/components/home/CTA';
 import Feature from '@/vendor-forex/src/components/home/Feature';
 import Hero from '@/vendor-forex/src/components/home/Hero';
+import PremiumHero from '@/components/marketing/PremiumHero';
 import Pricing from '@/vendor-forex/src/components/home/Pricing';
 import Reviews from '@/vendor-forex/src/components/home/Reviews';
 import Services from '@/vendor-forex/src/components/home/Services';
@@ -210,8 +211,8 @@ export default function HomeForexLayout({ locale }: Props) {
   const returnTo = marketingReturnTo(locale, '/');
   return (
     <main>
-      <Hero source={source} locale={locale} />
-      <Clients locale={locale} />
+      {locale === 'en' ? <PremiumHero locale={locale} /> : <Hero source={source} locale={locale} />}
+      {locale === 'en' ? <div className="placement-integrations b2-integrations"><p className="b2-integrations-title">Works with the tools you already use.</p><Clients locale={locale} /></div> : <Clients locale={locale} />}
       <section className="py-12 md:py-16">
         <div className="main-container">
           <article className="overflow-hidden rounded-[28px] border border-stroke-2 bg-white shadow-[0_20px_65px_rgba(15,23,42,0.08)] dark:border-stroke-7 dark:bg-background-8">
@@ -407,7 +408,7 @@ export default function HomeForexLayout({ locale }: Props) {
         </div>
       </section>
       <Pricing locale={locale} />
-      <Reviews locale={locale} />
+      {locale !== 'en' && <Reviews locale={locale} />}
       {locale === 'en' ? <EditorialGuides /> : <Blog source={source} locale={locale} />}
       <Contact locale={locale} />
       <CTA source={source} locale={locale} />
