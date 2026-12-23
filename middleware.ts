@@ -54,6 +54,15 @@ export function middleware(request: NextRequest) {
   const segments = pathname.split('/').filter(Boolean);
   const maybeLocale = segments[0];
 
+  // Some production builds enter through this locale middleware directly,
+  // without the proxy wrapper. Reject previews here as well, before rewriting.
+  const isPreview = segments[0] === 'internal-preview' || segments[1] === 'internal-preview';
+  const previewBuildAllowed = process.env.NODE_ENV !== 'production' ||
+    process.env.NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED === '1';
+  if (isPreview && (!previewBuildAllowed || process.env.MARKETING_INTERNAL_PREVIEW !== '1')) {
+    return new NextResponse('Not Found', { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
+  }
+
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||

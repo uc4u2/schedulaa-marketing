@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { NextRequest } from 'next/server';
 import { proxy } from '../../src/proxy';
+import { middleware } from '../../middleware';
 
 test('production never exposes internal previews even if the preview flag is enabled', () => {
   const previous = process.env.MARKETING_INTERNAL_PREVIEW;
@@ -30,7 +31,9 @@ test('a production build fails closed when the external host is unavailable', ()
   env.MARKETING_INTERNAL_PREVIEW = '1';
   env.NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED = '0';
   try {
-    assert.equal(proxy(new NextRequest('http://localhost/en/internal-preview/homepage-b2')).status, 404);
+    const request = new NextRequest('http://localhost/en/internal-preview/homepage-b2');
+    assert.equal(proxy(request).status, 404);
+    assert.equal(middleware(request).status, 404);
   } finally {
     for (const [key, value] of Object.entries({ NODE_ENV: previous.node, MARKETING_INTERNAL_PREVIEW: previous.preview, NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED: previous.allowed })) {
       if (value === undefined) { delete env[key]; } else { env[key] = value; }
