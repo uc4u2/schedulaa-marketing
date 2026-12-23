@@ -1,10 +1,21 @@
 import { Metadata } from 'next';
 import FeaturesForexLayout from '@/components/forex-skin/features/FeaturesForexLayout';
+import FeaturesLanding from '@/components/marketing/FeaturesLanding';
+import ShowcaseFloatingControls from '@/components/marketing/showcase/ShowcaseFloatingControls';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { getServerLocale } from '@/utils/serverLocale';
 import { getLocalizedCanonicalUrl } from '@/lib/seo/pageMetadata';
 import { SEARCH_INTENT_MAP } from '@/lib/seo/searchIntentMap';
 import Script from 'next/script';
+import '@/styles/marketing-showcase/base.css';
+import '@/styles/marketing-showcase/muse.css';
+import '@/styles/marketing-showcase/inset.css';
+import '@/styles/marketing-showcase/home.css';
+import '@/styles/marketing-showcase/placement.css';
+import '@/styles/marketing-showcase/payment.css';
+import '@/styles/marketing-showcase/b2.css';
+import '@/styles/marketing-showcase/features.css';
+import '@/styles/marketing-showcase/features-refined.css';
 
 export const metadata: Metadata = {
   ...defaultMetadata,
@@ -46,7 +57,7 @@ export default async function FeaturesPage() {
           {JSON.stringify(intentListJsonLd)}
         </Script>
       ) : null}
-      <FeaturesForexLayout locale={locale} />
+      {locale === 'en' ? <><ShowcaseFloatingControls /><FeaturesLanding refined /></> : <FeaturesForexLayout locale={locale} />}
     </>
   );
 }
