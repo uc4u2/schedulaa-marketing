@@ -1,0 +1,34 @@
+.placement-showcase .oc-section { scroll-margin-top: 110px; }
+.placement-showcase .oc-stage { position: relative; }
+.placement-showcase .oc-art, .placement-showcase .muse-art, .placement-showcase .website-art { min-height: 570px; }
+.placement-prev { position: absolute; z-index: 2; inset: 30px; border-radius: 23px; overflow: hidden; pointer-events: none; animation: placement-exit .55s ease both; animation-play-state: running !important; }
+.placement-showcase .oc-section .placement-prev { animation-play-state: running !important; }
+.placement-prev * { animation-delay: -12s !important; animation-fill-mode: both !important; animation-play-state: paused !important; }
+@keyframes placement-exit { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-18px); visibility: hidden; } }
+.placement-showcase .oc-nav-item { overflow: hidden; }
+.placement-progress { position: absolute; left: 8%; right: 8%; bottom: 0; height: 3px; background: #dce6f0; border-radius: 4px; overflow: hidden; }
+.placement-progress > span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: #ed792a; }
+.placement-integrations section { padding-top: 28px !important; padding-bottom: 28px !important; }
+.placement-unified { background: radial-gradient(ellipse at 10% 0%, #f8dcd0, transparent 45%), radial-gradient(ellipse at 90% 5%, #d7d3fa, transparent 44%), #e5f0f7; }
+.placement-hero { padding: 145px 24px 10px; text-align: center; }
+.placement-hero h1 { font-size: clamp(40px,5vw,68px); line-height: 1.05; letter-spacing: -.035em; color: #18243a; }
+.placement-hero p { margin: 19px auto; max-width: 740px; font-size: 19px; line-height: 1.5; color: #506178; }
+.placement-hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.placement-compact .oc-section { padding-top: 35px; background: transparent; }
+.website-art { position: relative; min-height: 570px; overflow: hidden; background: radial-gradient(ellipse at 8% 4%,#bba9f4,transparent 48%),radial-gradient(ellipse at 95% 3%,#91c8f1,transparent 47%),radial-gradient(ellipse at 20% 100%,#8ee8f0,transparent 44%),radial-gradient(ellipse at 85% 100%,#fac298,transparent 48%),#dfedfb; color: #17203a; }
+.website-request { position: absolute; top: 8%; left: 5%; right: 5%; display: flex; align-items: center; gap: 10px; animation: muse-message 12s both; z-index: 2; }
+.website-request img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; border: 3px solid white; }
+.website-request span { padding: 14px 17px; background: white; border-radius: 16px 16px 16px 5px; font-size: 14px; font-weight: 650; box-shadow: 0 12px 28px #312e8126; }
+.website-processing { position: absolute; top: 28%; left: 17%; background: white; border-radius: 28px; padding: 12px 17px; font-weight: 600; animation: muse-processing 12s both; }
+.website-processing b { color: #f97316; }
+.website-browser { position: absolute; top: 27%; left: 9%; width: 72%; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 22px 42px #312e8130; animation: muse-card 12s both; }
+.website-bar { background: #f4f7f3; padding: 11px; display: flex; align-items: center; gap: 5px; }.website-bar i { width: 7px; height: 7px; border-radius: 50%; background: #efa09d; }.website-bar i:nth-child(2) { background: #f2ca4a; }.website-bar i:nth-child(3) { background: #8bd89d; }.website-bar span { margin-left: 8px; border-radius: 14px; padding: 4px 9px; background: white; font-size: 10px; color: #5b6b5e; }
+.website-header { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; color: #14532d; font-size: 11px; }.website-header span { color: #46584b; font-size: 9px; }
+.website-hero { height: 145px; margin: 0 15px; position: relative; border-radius: 12px; overflow: hidden; }.website-hero img { object-fit: cover; }.website-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#0a2816bf,transparent); }.website-hero div { position: relative; z-index: 1; color: white; padding: 23px 16px; }.website-hero strong { font-size: 19px; line-height: 1.1; display: block; }.website-hero div span { display: inline-block; margin-top: 15px; padding: 7px 12px; background: #f97316; border-radius: 20px; font-size: 10px; font-weight: 700; }
+.website-services { display: flex; gap: 6px; padding: 12px 15px 18px; }.website-services span { flex: 1; padding: 9px; border-radius: 9px; background: #f0f7ee; color: #14532d; font-size: 10px; font-weight: 700; }.website-services small { display: block; color: #647a68; font-weight: 400; margin-top: 3px; }
+.website-phone { position: absolute; right: 4%; top: 37%; width: 21%; background: white; padding: 7px; border-radius: 18px; box-shadow: 0 20px 35px #143c2340; animation: website-phone 12s both; }.website-phone > div { overflow: hidden; border-radius: 12px; background: #f7faf5; padding-bottom: 10px; }.website-phone img { width: 100%; height: 85px; object-fit: cover; }.website-phone strong,.website-phone b,.website-phone span { display: block; margin: 8px; font-size: 9px; color: #14532d; }.website-phone span { padding: 6px; border-radius: 12px; color: white; background: #f97316; text-align: center; }
+.website-success { position: absolute; right: 5%; bottom: 4%; background: white; border-radius: 12px; padding: 12px 14px; box-shadow: 0 12px 26px #16653430; font-size: 13px; font-weight: 700; color: #166534; animation: muse-success 12s both; }
+@keyframes website-phone { 0%,66% { opacity: 0; transform: translate(40px,15px); } 76%,100% { opacity: 1; transform: none; } }
+@media (max-width: 1000px) { .placement-prev { inset: 22px; } }
+@media (max-width: 700px) { .placement-prev { inset: 0 14px 14px; border-radius: 18px; }.placement-hero { padding-top: 115px; }.placement-hero p { font-size: 16px; }.placement-showcase .oc-nav { gap: 2px; }.placement-showcase .oc-nav-item { font-size: 9px; }.placement-showcase .oc-art, .placement-showcase .muse-art, .placement-showcase .website-art { min-height: 620px; }.website-browser { width: 82%; left: 4%; top: 22%; }.website-header span { font-size: 8px; }.website-phone { top: 48%; width: 29%; right: 3%; }.website-success { bottom: 11%; left: 5%; right: auto; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .website-art * { animation: none !important; }.website-processing, .placement-prev { display: none; }.placement-progress { display: none; } }
