@@ -104,10 +104,10 @@ const Hero = ({ source, locale = 'en', previewCopy = false }: HeroProps) => {
   const hero = source?.hero || {};
   const heroCopy = previewCopy ? {
     line1: 'Bring your business online.', line2: 'Run it with AI.',
-    subtitle: heroCopyEn.subtitle,
-    primaryCta: heroCopyEn.primaryCta, secondaryCta: heroCopyEn.secondaryCta,
+    subtitle: 'Build your website, take bookings, sell products, get paid and manage your team. Connect your AI assistant and manage everyday tasks simply by asking.',
+    primaryCta: 'Start Free', secondaryCta: 'See AI in Action',
   } : heroCopyByLocale[locale] || heroCopyByLocale.en;
-  const featureItems = featureItemsByLocale[locale] || featureItemsByLocale.en;
+  const featureItems = previewCopy ? [{ id: 1, text: 'Everything you need to run your business in one place.' }] : featureItemsByLocale[locale] || featureItemsByLocale.en;
   const isEnglishHero = locale === 'en' && !previewCopy;
 
   return (
@@ -179,7 +179,7 @@ const Hero = ({ source, locale = 'en', previewCopy = false }: HeroProps) => {
               <RevealAnimation delay={0.7} direction="left" offset={50} instant paintImmediately>
                 <li className="w-full max-w-[280px] text-center sm:max-w-[300px] sm:text-left md:w-auto md:max-w-none">
                   <LinkButton
-                    href={withLocalePath('/pricing', locale)}
+                    href={previewCopy ? '#ai-preview' : withLocalePath('/pricing', locale)}
                     className="btn btn-dark hover:btn-green bg-accent/22 btn-xl w-full text-center text-white hover:border-0 md:w-auto">
                     {heroCopy.secondaryCta || hero.secondaryCta?.label || heroCopyByLocale.en.secondaryCta}
                   </LinkButton>
