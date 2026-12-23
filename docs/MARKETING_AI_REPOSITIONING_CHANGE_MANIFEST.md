@@ -33,6 +33,7 @@ note until a real demonstration is implemented.
 | M04-D | `68569412` | Muse-based Option D preview and source images | Depends on C styles; D2 and the homepage preview also reuse its CSS and images. Remove consumers before reverting. |
 | M04-D2 | `65f14268` | Approved inset showcase design preview | Depends on C and D styles; the homepage preview also imports D2 styles. |
 | M05-preview | `263b2685` | Gated full-homepage review fixture and guides investigation | Depends on the Hero preview and C/D/D2 preview styles. The real homepage remains unchanged. |
+| M05-registry | `6bdffc72` | Scene registry for the homepage review fixture | Depends on `263b2685`; reverse this before reversing the fixture. |
 
 The IDs describe checkpoint work only; no gallery replacement, production AI demo,
 product page, pricing claim, navigation, translation rollout or M05–M16
@@ -43,7 +44,7 @@ separate Phase 1 enforcement is deployed and verified.
 ## Reversal and reapplication
 
 To remove only the full-homepage review fixture on a clean branch, use
-`git revert 263b2685`; reapply it with `git cherry-pick 263b2685`. Its files
+`git revert 6bdffc72 263b2685`; reapply with `git cherry-pick 263b2685 6bdffc72`. Its files
 are separate from D2 and earlier previews. To remove all later prototypes,
 remove the homepage fixture first, then D2 (`65f14268`), then D (`68569412`)
 and their associated manifest entries before applying the older C instructions
