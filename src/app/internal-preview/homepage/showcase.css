@@ -1,0 +1,19 @@
+.homepage-showcase .oc-section { padding: 80px 28px 76px; }
+.homepage-showcase .oc-intro { margin-bottom: 35px; }
+.homepage-showcase .oc-intro h1 { letter-spacing: -.035em; }
+.homepage-showcase .oc-copy h2 { letter-spacing: -.035em; }
+.homepage-showcase .oc-nav { margin-bottom: 24px; }
+.homepage-showcase .muse-message span { max-width: 390px; line-height: 1.3; }
+.homepage-showcase .showcase-active { animation: showcase-active 12s both; }
+.homepage-showcase .oc-days, .homepage-showcase .oc-times, .homepage-showcase .oc-team-grid { color: #334155; }
+.homepage-showcase .oc-days span, .homepage-showcase .oc-times span, .homepage-showcase .oc-team-person strong { font-size: 13px; }
+.homepage-showcase .oc-team-person small, .homepage-showcase .oc-team-days span, .homepage-showcase .oc-shift small { color: #53657b; }
+.homepage-showcase .shift-open { display: block; animation: shift-open 7s both; }
+.homepage-showcase .shift-filled { display: block; animation: shift-filled 7s both; }
+.homepage-showcase .oc-shift-assign { position: relative; animation: none; }
+.homepage-showcase .oc-shift-assign .shift-filled { position: absolute; top: 8px; left: 5px; right: 5px; }
+@keyframes showcase-active { 0%, 67% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes shift-open { 0%, 35% { opacity: 1; } 45%, 100% { opacity: 0; } }
+@keyframes shift-filled { 0%, 35% { opacity: 0; } 45%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .homepage-showcase .showcase-active, .homepage-showcase .shift-filled { opacity: 1; } .homepage-showcase .shift-open { opacity: 0; } }
+@media (max-width: 700px) { .homepage-showcase .oc-section { padding: 60px 14px; } }
