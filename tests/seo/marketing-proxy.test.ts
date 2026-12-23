@@ -22,3 +22,18 @@ test('staging application pages carry noindex without changing production header
   assert.match(staging.headers.get('x-robots-tag') || '', /noindex/);
   assert.equal(production.headers.get('x-robots-tag'), null);
 });
+
+test('a production build fails closed when the external host is unavailable', () => {
+  const env = process.env as Record<string, string | undefined>;
+  const previous = { node: env.NODE_ENV, preview: env.MARKETING_INTERNAL_PREVIEW, allowed: env.NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED };
+  env.NODE_ENV = 'production';
+  env.MARKETING_INTERNAL_PREVIEW = '1';
+  env.NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED = '0';
+  try {
+    assert.equal(proxy(new NextRequest('http://localhost/en/internal-preview/homepage-b2')).status, 404);
+  } finally {
+    for (const [key, value] of Object.entries({ NODE_ENV: previous.node, MARKETING_INTERNAL_PREVIEW: previous.preview, NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED: previous.allowed })) {
+      if (value === undefined) { delete env[key]; } else { env[key] = value; }
+    }
+  }
+});

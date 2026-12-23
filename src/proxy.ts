@@ -8,7 +8,9 @@ export function proxy(request: NextRequest) {
   const host = (request.headers.get('host') || request.nextUrl.hostname).split(':')[0].toLowerCase();
   const isProduction = host === 'www.schedulaa.com' || host === 'schedulaa-marketing.onrender.com' ||
     process.env.RENDER_SERVICE_NAME === 'schedulaa-marketing';
-  if (isPreview && (isProduction || process.env.MARKETING_INTERNAL_PREVIEW !== '1')) {
+  const previewBuildAllowed = process.env.NODE_ENV !== 'production' ||
+    process.env.NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED === '1';
+  if (isPreview && (isProduction || !previewBuildAllowed || process.env.MARKETING_INTERNAL_PREVIEW !== '1')) {
     return new NextResponse('Not Found', { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
   }
   const response = middleware(request);

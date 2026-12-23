@@ -8,14 +8,17 @@ const LEGACY_ALIAS_ROUTES = [
   { source: '/support', destination: '/client/support' },
   { source: '/terms-conditions', destination: '/terms' },
 ];
+const STAGING_BUILD = process.env.RENDER_SERVICE_NAME === 'schedulaa-marketing-staging' ||
+  process.env.RENDER_EXTERNAL_HOSTNAME === 'schedulaa-marketing-staging.onrender.com';
 
 const nextConfig: NextConfig = {
+  // A build-time, non-secret allowlist: an accidentally enabled runtime flag
+  // must not expose internal previews on the production service.
+  env: { NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED: STAGING_BUILD ? '1' : '0' },
   async headers() {
     // Render supplies these per-service values during the build. Never apply
     // staging's indexing policy to the production marketing service.
-    const isStaging = process.env.RENDER_SERVICE_NAME === 'schedulaa-marketing-staging' ||
-      process.env.RENDER_EXTERNAL_HOSTNAME === 'schedulaa-marketing-staging.onrender.com';
-    return isStaging ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] : [];
+    return STAGING_BUILD ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] : [];
   },
   turbopack: {
     resolveAlias: {
