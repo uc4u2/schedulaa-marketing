@@ -15,7 +15,7 @@ export const buildDocsPage = (src) => {
   const guides = (src.productGuides?.cards || []).map((card) => ({
     title: card.title,
     body: card.description,
-    points: card.items || card.highlights || [],
+    points: card.items || [],
   }));
 
   const integrations = (src.integrations?.items || []).map((item) => ({
