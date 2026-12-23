@@ -5,6 +5,7 @@ import { getTutorialModule } from '@/data/tutorials/tutorialCatalog';
 import { getPayrollSource } from '@/legacy-content/payroll/getPayrollSource';
 import { getServerLocale } from '@/utils/serverLocale';
 import { buildLocalizedPageMetadata } from '@/lib/seo/pageMetadata';
+import OperationsVisual from '@/components/marketing/OperationsVisual';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getServerLocale();
@@ -33,7 +34,9 @@ export default async function PayrollPage() {
       config={payrollPages.overview as any}
       routePath="/payroll"
       afterHero={
-        tutorialModule ? (
+        <>
+        {locale === 'en' && <section className="main-container pb-16"><div className="mx-auto max-w-3xl"><OperationsVisual kind="payroll" /></div></section>}
+        {tutorialModule ? (
           <section className="pb-16 md:pb-20">
             <div className="main-container">
               <CenteredTutorialVideoSection
@@ -43,7 +46,8 @@ export default async function PayrollPage() {
               />
             </div>
           </section>
-        ) : null
+        ) : null}
+        </>
       }
     />
   );

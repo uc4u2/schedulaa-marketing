@@ -4,6 +4,7 @@ import B2Showcase from '@/components/marketing/showcase/ProductShowcase';
 import { SEARCH_INTENT_MAP } from '@/lib/seo/searchIntentMap';
 import { withLocalePath } from '@/utils/locale';
 import Client360Visual from '@/components/marketing/Client360Visual';
+import OperationsVisual from '@/components/marketing/OperationsVisual';
 
 const categories = [
   { id: 'ai-automation', label: 'AI & automation', title: 'A little less busywork. A lot more momentum.', copy: 'Connect an AI assistant to help with everyday business tasks, from updating services and website content to preparing invoices and team schedules.', items: ['External AI Assistant with permissions and approvals', 'AI Commerce Copilot for product workflows', 'Connected business automations'], href: '/en/ai-assistant', link: 'Explore AI Assistant', visual: ['Your request', 'Add a new service', 'Ready for review'], tone: 'lilac' },
@@ -29,7 +30,7 @@ export default function FeaturesModernPreview({ refined = false }: { refined?: b
     <div className="features-modern-categories">{categories.map((c, index) => <section id={c.id} key={c.id} className={`features-modern-row ${index % 2 ? 'reverse' : ''}`}>
       {c.id === 'team-hr' && <span id="photos-documents-and-staff-operations" className="features-modern-anchor" />}
       <div className="features-modern-copy"><p>{c.label}</p><h2>{c.title}</h2><div>{c.copy}</div><details><summary>Explore capabilities</summary><ul>{c.items.map(item => <li key={item}>{item}</li>)}</ul></details><Link href={c.href}>{c.link} <span aria-hidden="true">→</span></Link></div>
-      {c.id === 'client-360-and-communications' ? <Client360Visual /> : <div className={`features-modern-art ${c.tone}`} aria-hidden="true"><div className="features-modern-art-inner"><span>{c.visual[0]}</span><strong>{c.visual[1]}</strong><small>✓ &nbsp; {c.visual[2]}</small></div></div>}
+      {c.id === 'client-360-and-communications' ? <Client360Visual /> : c.id === 'payroll-finance' ? <OperationsVisual kind="payroll" /> : c.id === 'work-orders-and-dispatch' ? <OperationsVisual kind="field" /> : <div className={`features-modern-art ${c.tone}`} aria-hidden="true"><div className="features-modern-art-inner"><span>{c.visual[0]}</span><strong>{c.visual[1]}</strong><small>✓ &nbsp; {c.visual[2]}</small></div></div>}
     </section>)}</div>
     <section className="features-modern-links"><h2>Explore by service-business workflow.</h2><div>{SEARCH_INTENT_MAP.map(entry => <Link key={entry.key} href={withLocalePath(entry.path, 'en')}>{entry.label}</Link>)}</div></section>
     <section className="features-modern-end"><h2>Bring your business together.</h2><p>Explore the tools and plans that fit the way you work.</p><Link href="/en/pricing">Compare Plans</Link></section>
