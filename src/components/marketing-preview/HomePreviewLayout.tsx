@@ -1,5 +1,6 @@
 import About from '@/vendor-forex/src/components/home/About';
 import Blog from '@/vendor-forex/src/components/home/Blog';
+import EditorialGuides from '@/components/marketing/EditorialGuides';
 import Clients from '@/vendor-forex/src/components/home/Clients';
 import Contact from '@/vendor-forex/src/components/home/Contact';
 import CTA from '@/vendor-forex/src/components/home/CTA';
@@ -424,7 +425,7 @@ export default function HomePreviewLayout({ locale, placement }: Props) {
       </section>
       <Pricing locale={locale} />
       {!placement && <HomepageShowcase />}
-      <Blog source={source} locale={locale} />
+      {locale === 'en' ? <EditorialGuides /> : <Blog source={source} locale={locale} />}
       <Contact locale={locale} />
       <CTA source={source} locale={locale} />
     </main>
