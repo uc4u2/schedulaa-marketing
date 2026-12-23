@@ -359,7 +359,6 @@ function MenuPanel({ open, links, locale, close, kind }: MenuPanelProps) {
 const Navbar = () => {
   const t = useTranslations('navbar');
   const pathname = usePathname() || '/';
-  const premiumPreview = pathname.endsWith('/internal-preview/homepage-b2-premium');
   const locale = detectLocaleFromPath(pathname);
   const returnTo = marketingReturnTo(locale, stripLocalePrefix(pathname, locale) || '/');
   const bookDemoHref =
@@ -380,7 +379,7 @@ const Navbar = () => {
   })();
   const bookDemoLabel =
     {
-      en: premiumPreview ? 'Book a Demo' : 'Book demo',
+      en: 'Book a Demo',
       fa: 'رزرو دمو',
       ru: 'Записаться на демо',
       zh: '预约演示',
@@ -622,7 +621,7 @@ const Navbar = () => {
               <MenuPanel open={productOpen} links={PRODUCT_MENU_LINKS} locale={locale} close={() => setProductOpen(false)} kind="product" />
             </li>
 
-            {premiumPreview && <li><Link href={withLocalePath('/industries', locale)} className="rounded-full px-4 py-2.5 text-secondary/70 hover:bg-slate-100">Solutions</Link></li>}
+            <li><Link href={withLocalePath('/industries', locale)} className="rounded-full px-4 py-2.5 text-secondary/70 hover:bg-slate-100">{locale === 'en' ? 'Solutions' : t('industries')}</Link></li>
             <li
               className="relative cursor-pointer py-2.5"
               onMouseEnter={() => {
@@ -664,16 +663,6 @@ const Navbar = () => {
         </nav>
 
         <div className="hidden items-center gap-2 xl:flex">
-          {!premiumPreview && DASHBOARD_LINKS.map((item) => (
-            <a
-              key={item.id}
-              href={buildAppUrl(item.href, { returnTo })}
-              className="inline-flex min-h-[52px] items-center justify-center rounded-[18px] border border-slate-200 bg-white px-5 text-[0.95rem] font-medium text-secondary shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 dark:border-white/12 dark:bg-background-8 dark:text-accent dark:hover:bg-background-7"
-            >
-              {t(item.labelKey)}
-            </a>
-          ))}
-
           <button
             type="button"
             className="inline-flex min-h-[52px] items-center justify-center rounded-[18px] bg-[linear-gradient(135deg,#2563eb_0%,#3b82f6_38%,#60a5fa_100%)] px-6 text-[0.95rem] font-semibold text-white shadow-[0_16px_30px_rgba(37,99,235,0.22)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(37,99,235,0.28)]"
@@ -794,13 +783,13 @@ const Navbar = () => {
             </div>
           </div>
 
-          {premiumPreview && <details className="relative rounded-[18px] border border-slate-200 bg-white text-secondary" onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus(); } }}>
-            <summary className="cursor-pointer list-none px-5 py-4 font-medium">Log In <span aria-hidden="true">⌄</span></summary>
+          <details className="relative rounded-[18px] border border-slate-200 bg-white text-secondary" onKeyDown={event => { if (event.key === 'Escape') { event.currentTarget.open = false; event.currentTarget.querySelector('summary')?.focus(); } }}>
+            <summary className="cursor-pointer list-none px-5 py-4 font-medium">{locale === 'en' ? 'Log In' : t('login')} <span aria-hidden="true">⌄</span></summary>
             <div className="absolute right-0 top-full mt-2 min-w-[210px] rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
               {[AUTH_LINKS[0], ...DASHBOARD_LINKS].map(item => <a key={item.id} className="block rounded-lg px-3 py-2 hover:bg-slate-100 focus:bg-slate-100" href={buildAppUrl(item.href, { returnTo })}>{t(item.labelKey)}</a>)}
             </div>
-          </details>}
-          {AUTH_LINKS.filter(item => !premiumPreview || item.id !== 'login').map((item) => (
+          </details>
+          {AUTH_LINKS.filter(item => item.id !== 'login').map((item) => (
             <a
               key={item.id}
               href={buildAppUrl(item.href, { returnTo })}
@@ -826,7 +815,7 @@ const Navbar = () => {
             >
               {item.id === 'start-free' ? (
                 <span className="inline-flex min-h-[52px] items-center justify-center rounded-[18px] bg-[#111827] px-6 text-white">
-                  {premiumPreview && item.id === 'start-free' ? 'Start Free' : t(item.labelKey)}
+                  {locale === 'en' && item.id === 'start-free' ? 'Start Free' : t(item.labelKey)}
                 </span>
               ) : (
                 t(item.labelKey)
