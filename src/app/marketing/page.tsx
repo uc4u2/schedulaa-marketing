@@ -16,6 +16,7 @@ import { getMarketingSource } from '@/legacy-content/marketing/getMarketingSourc
 import { AppLocale, DEFAULT_LOCALE, isSupportedLocale, withLocalePath } from '@/utils/locale';
 import { buildAppUrl, marketingReturnTo } from '@/utils/appLinks';
 import { buildLocalizedPageMetadata } from '@/lib/seo/pageMetadata';
+import Client360Visual from '@/components/marketing/Client360Visual';
 
 const getLocale = async (): Promise<AppLocale> => {
   const h = await headers();
@@ -329,6 +330,7 @@ export default async function MarketingPage() {
           </div>
         </div>
       </section>
+      {locale === 'en' && <section className="main-container py-16"><div className="grid items-center gap-10 lg:grid-cols-2"><div><p className="badge badge-cyan">Client 360</p><h2 className="mt-4">Know the people behind every appointment.</h2><p className="mt-4 max-w-xl text-lg leading-8 text-secondary/75">Bring customer appointments and relevant business activity into one connected client workspace.</p><Link className="mt-6 inline-block font-semibold text-blue-700" href="/en/marketing/clients-360">Explore Client 360 →</Link></div><Client360Visual /></div></section>}
     </main>
   );
 }
