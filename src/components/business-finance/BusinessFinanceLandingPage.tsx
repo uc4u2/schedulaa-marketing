@@ -53,7 +53,7 @@ function BulletList({ items, dark = false }: { items: string[]; dark?: boolean }
   );
 }
 
-export default function BusinessFinanceLandingPage() {
+export default function BusinessFinanceLandingPage({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname() || '/';
   const locale = detectLocaleFromPath(pathname);
   const returnTo = marketingReturnTo(locale, '/business-finance');
@@ -332,6 +332,7 @@ export default function BusinessFinanceLandingPage() {
           </AnimatedSection>
         </div>
       </section>
+      {children}
     </main>
   );
 }

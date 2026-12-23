@@ -76,7 +76,7 @@ function isLastOdd(index: number, items: Array<unknown>) {
   return items.length % 2 === 1 && index === items.length - 1;
 }
 
-export default function BusinessFinanceInvoicesPage() {
+export default function BusinessFinanceInvoicesPage({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname() || '/';
   const locale = detectLocaleFromPath(pathname);
   const copy = getBusinessFinanceInvoicesCopy(locale);
@@ -364,6 +364,7 @@ export default function BusinessFinanceInvoicesPage() {
           </AnimatedSection>
         </div>
       </section>
+      {children}
     </main>
   );
 }
