@@ -10,6 +10,13 @@ const LEGACY_ALIAS_ROUTES = [
 ];
 
 const nextConfig: NextConfig = {
+  async headers() {
+    // Render supplies these per-service values during the build. Never apply
+    // staging's indexing policy to the production marketing service.
+    const isStaging = process.env.RENDER_SERVICE_NAME === 'schedulaa-marketing-staging' ||
+      process.env.RENDER_EXTERNAL_HOSTNAME === 'schedulaa-marketing-staging.onrender.com';
+    return isStaging ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] : [];
+  },
   turbopack: {
     resolveAlias: {
       '@': './src',
