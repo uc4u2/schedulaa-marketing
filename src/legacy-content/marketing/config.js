@@ -183,7 +183,7 @@ export const marketingPages = {
         title: "Email Campaigns for Service Businesses | Schedulaa",
         description:
           "Launch win-back, VIP, no-show recovery, and add-on upsell campaigns with smart filters, coupons, and expiries.",
-        image: `${BASE_URL}/images/marketing-campaigns-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
         url: `${BASE_URL}/marketing/email-campaigns`,
       },
       twitter: {
@@ -191,7 +191,7 @@ export const marketingPages = {
         title: "Email Campaigns for Service Businesses | Schedulaa",
         description:
           "Schedulaa gives you ready-made campaigns with coupon prefixes, expiry windows, and deep links.",
-        image: `${BASE_URL}/images/marketing-campaigns-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
       },
     },
     schema: {
@@ -419,7 +419,7 @@ export const marketingPages = {
         title: "Client 360° & Exports | Schedulaa",
         description:
           "Filter by department/employee, open 360° insights, and export CSV with filters (seen in last N days, min visits, require email, limit).",
-        image: `${BASE_URL}/images/marketing-clients360-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
         url: `${BASE_URL}/marketing/clients-360`,
       },
       twitter: {
@@ -427,7 +427,7 @@ export const marketingPages = {
         title: "Client 360° & Exports | Schedulaa",
         description:
           "Schedulaa gives you client 360° views, lifecycle segments, and CSV exports with advanced filters.",
-        image: `${BASE_URL}/images/marketing-clients360-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
       },
     },
     schema: {

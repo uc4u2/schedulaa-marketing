@@ -730,7 +730,7 @@ const roeConfig = {
       title: "ROE Generator with PDF & XML Export | Schedulaa",
       description:
         "Create, review, and export Records of Employment with prefilled data from your latest pay runs, plus approvals and audit trail.",
-      image: `${BASE_URL}/images/payroll-roe-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/roe.png`,
       url: `${BASE_URL}/payroll/tools/roe`,
     },
     twitter: {
@@ -738,7 +738,7 @@ const roeConfig = {
       title: "ROE Generator with PDF & XML Export | Schedulaa",
       description:
         "Schedulaa automates ROEs with prefilled insurable earnings, approvals, and CRA-compliant PDF/XML exports.",
-      image: `${BASE_URL}/images/payroll-roe-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/roe.png`,
     },
   },
   schema: [
@@ -867,7 +867,7 @@ const t4Config = {
       title: "T4 Generator for Canadian Payroll (PDF & CRA XML) | Schedulaa",
       description:
         "Generate T4 slips from finalized Schedulaa payroll, review CRA boxes, and export employee PDFs, CRA XML, CSV summaries, and ZIP packages.",
-      image: `${BASE_URL}/images/payroll-t4-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/t4.png`,
       url: `${BASE_URL}/payroll/tools/t4`,
     },
     twitter: {
@@ -875,7 +875,7 @@ const t4Config = {
       title: "T4 Generator for Canadian Payroll (PDF & CRA XML) | Schedulaa",
       description:
         "Generate T4 slips from finalized Schedulaa payroll, review CRA boxes, and export employee PDFs, CRA XML, CSV summaries, and ZIP packages.",
-      image: `${BASE_URL}/images/payroll-t4-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/t4.png`,
     },
   },
   schema: [
@@ -1042,7 +1042,7 @@ const w2Config = {
       title: "W-2 Generator with IRS PDF and EFW2 Export | Schedulaa",
       description:
         "Prefill W-2 boxes from Schedulaa payroll data, render six-copy PDFs, flatten for e-delivery, and export EFW2 files.",
-      image: `${BASE_URL}/images/payroll-w2-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/w2-4d.png`,
       url: `${BASE_URL}/payroll/tools/w2`,
     },
     twitter: {
@@ -1050,7 +1050,7 @@ const w2Config = {
       title: "W-2 Generator with IRS PDF and EFW2 Export | Schedulaa",
       description:
         "Schedulaa fills W-2 boxes, renders IRS-compliant PDFs, and builds EFW2 text files for SSA reporting.",
-      image: `${BASE_URL}/images/payroll-w2-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/w2-4d.png`,
     },
   },
   schema: [
@@ -1179,7 +1179,7 @@ const payslipConfig = {
       title: "Employee Payslip Portal | Schedulaa",
       description:
         "Give staff a secure portal to download finalized payslips, track history, and stay compliant with delivery requirements.",
-      image: `${BASE_URL}/images/payroll-payslip-portal.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payslips`,
     },
     twitter: {
@@ -1187,7 +1187,7 @@ const payslipConfig = {
       title: "Employee Payslip Portal | Schedulaa",
       description:
         "Schedulaa powers a secure payslip portal so employees can download PDF slips without emailing payroll.",
-      image: `${BASE_URL}/images/payroll-payslip-portal.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [

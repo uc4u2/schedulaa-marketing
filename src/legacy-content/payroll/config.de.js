@@ -729,7 +729,7 @@ const roeConfig = {
       title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
       description:
         "Mehr erfahren",
-      image: `${BASE_URL}/images/payroll-roe-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/roe.png`,
       url: `${BASE_URL}/payroll/tools/roe`,
     },
     twitter: {
@@ -737,7 +737,7 @@ const roeConfig = {
       title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
       description:
         "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
-      image: `${BASE_URL}/images/payroll-roe-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/roe.png`,
     },
   },
   schema: [
@@ -866,7 +866,7 @@ const t4Config = {
       title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
       description:
         "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
-      image: `${BASE_URL}/images/payroll-t4-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/t4.png`,
       url: `${BASE_URL}/payroll/tools/t4`,
     },
     twitter: {
@@ -874,7 +874,7 @@ const t4Config = {
       title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
       description:
         "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
-      image: `${BASE_URL}/images/payroll-t4-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/t4.png`,
     },
   },
   schema: [
@@ -1002,7 +1002,7 @@ const w2Config = {
       title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
       description:
         "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
-      image: `${BASE_URL}/images/payroll-w2-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/w2-4d.png`,
       url: `${BASE_URL}/payroll/tools/w2`,
     },
     twitter: {
@@ -1010,7 +1010,7 @@ const w2Config = {
       title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
       description:
         "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
-      image: `${BASE_URL}/images/payroll-w2-preview.png`,
+      image: `${BASE_URL}/images/marketing/showcase/w2-4d.png`,
     },
   },
   schema: [
@@ -1139,7 +1139,7 @@ const payslipConfig = {
       title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
       description:
         "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
-      image: `${BASE_URL}/images/payroll-payslip-portal.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
       url: `${BASE_URL}/payslips`,
     },
     twitter: {
@@ -1147,7 +1147,7 @@ const payslipConfig = {
       title: "Dieser Abschnitt erklaert die Funktion klar innerhalb von Schedulaa.",
       description:
         "Ja, diese Funktion wird im aktuellen Workflow der Plattform unterstuetzt.",
-      image: `${BASE_URL}/images/payroll-payslip-portal.png`,
+      image: `${BASE_URL}/images/marketing/payroll-manage.png`,
     },
   },
   schema: [

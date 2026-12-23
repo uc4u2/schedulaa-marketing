@@ -8,7 +8,12 @@ export function proxy(request: NextRequest) {
   if (isPreview && process.env.MARKETING_INTERNAL_PREVIEW !== '1') {
     return new NextResponse('Not Found', { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
   }
-  return middleware(request);
+  const response = middleware(request);
+  // The dedicated staging host must never become a search result or canonical.
+  if (request.nextUrl.hostname === 'schedulaa-marketing-staging.onrender.com') {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  return response;
 }
 
 export const config = { matcher: ['/((?!_next|.*\\..*).*)'] };

@@ -178,7 +178,7 @@ export const marketingPages = {
         title: "توضح هذه الفقرة الميزة بشكل واضح داخل Schedulaa.",
         description:
           "يوضح هذا القسم تفاصيل الميزة بشكل واضح داخل المنصة.",
-        image: `${BASE_URL}/images/marketing-campaigns-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
         url: `${BASE_URL}/marketing/email-campaigns`,
       },
       twitter: {
@@ -186,7 +186,7 @@ export const marketingPages = {
         title: "توضح هذه الفقرة الميزة بشكل واضح داخل Schedulaa.",
         description:
           "يوضح هذا القسم تفاصيل الميزة بشكل واضح داخل المنصة.",
-        image: `${BASE_URL}/images/marketing-campaigns-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
       },
     },
     schema: {
@@ -414,7 +414,7 @@ export const marketingPages = {
         title: "توضح هذه الفقرة الميزة بشكل واضح داخل Schedulaa.",
         description:
           "يوضح هذا القسم تفاصيل الميزة بشكل واضح داخل المنصة.",
-        image: `${BASE_URL}/images/marketing-clients360-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
         url: `${BASE_URL}/marketing/clients-360`,
       },
       twitter: {
@@ -422,7 +422,7 @@ export const marketingPages = {
         title: "توضح هذه الفقرة الميزة بشكل واضح داخل Schedulaa.",
         description:
           "يوضح هذا القسم تفاصيل الميزة بشكل واضح داخل المنصة.",
-        image: `${BASE_URL}/images/marketing-clients360-preview.png`,
+        image: `${BASE_URL}/images/marketing/analytics-board.png`,
       },
     },
     schema: {
