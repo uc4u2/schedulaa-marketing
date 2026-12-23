@@ -111,5 +111,6 @@ do not blindly revert one dependent commit on a shared branch.
 
 - `66e5fb0e`: B2-only Hero spacing and launcher behavior, plus neutral data attributes on the shared launchers. Revert with `git revert 66e5fb0e` after reverting dependent preview adjustments.
 - `e8ad9f16`: English no-index Features modernization preview, opt-in original Hero copy and internal capability investigation. Revert with `git revert e8ad9f16`; the regular `/features` implementation remains untouched.
-- The floating-control helper is also reused by the Features preview; revert any subsequent helper integration before reverting `66e5fb0e`.
+- `ef43e3c0`: reuse floating-control protection on the Features preview. `b8e32a14` restores the existing search-intent links in that preview.
+- Revert the Features preview in dependency order: `git revert b8e32a14 ef43e3c0 e8ad9f16`. Revert `66e5fb0e` afterward only if also rolling back the B2 refinements.
 - Previews do not establish localization, SEO-content parity, provider compatibility or production readiness. See `FEATURES_MODERNIZATION_CAPABILITY_REVIEW.md` before any publication.
