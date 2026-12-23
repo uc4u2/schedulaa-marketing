@@ -5,14 +5,16 @@ import { useEffect } from 'react';
 /** Scope launcher visibility to the local B2 review, without changing other pages. */
 export default function B2FloatingControls() {
   useEffect(() => {
-    const hero = document.querySelector('.b2-unified');
-    if (!hero) {
+    const surfaces = document.querySelectorAll('.b2-unified, .features-modern > section:first-child, .features-modern .b2-showcase');
+    if (!surfaces.length) {
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      document.body.dataset.b2ShowcaseVisible = String(entry.isIntersecting);
+    const visibility = new Map<Element, boolean>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => visibility.set(entry.target, entry.isIntersecting));
+      document.body.dataset.b2ShowcaseVisible = String([...visibility.values()].some(Boolean));
     }, { threshold: 0 });
-    observer.observe(hero);
+    surfaces.forEach(surface => observer.observe(surface));
     document.body.dataset.b2Preview = 'true';
     return () => {
       observer.disconnect();

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import FeaturesModernPreview from "@/components/marketing-preview/FeaturesModernPreview";
+import B2FloatingControls from "@/components/marketing-preview/B2FloatingControls";
 import "../[variant]/preview.css";
 import "../c/showcase.css";
 import "../d/showcase.css";
@@ -15,5 +16,5 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Features Hero reuse preview", robots: { index: false, follow: false } };
 export default function FeaturesReusePreview() {
   if (process.env.MARKETING_INTERNAL_PREVIEW !== "1") { notFound(); }
-  return <FeaturesModernPreview />;
+  return <><B2FloatingControls /><FeaturesModernPreview /></>;
 }

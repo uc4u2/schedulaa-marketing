@@ -106,3 +106,10 @@ do not blindly revert one dependent commit on a shared branch.
   backend baseline.
 - Preserve/review accessible paid and locked desktop and mobile screenshots.
 - Run a real provider connection and approval test before release.
+
+## Features modernization visual checkpoint
+
+- `66e5fb0e`: B2-only Hero spacing and launcher behavior, plus neutral data attributes on the shared launchers. Revert with `git revert 66e5fb0e` after reverting dependent preview adjustments.
+- `e8ad9f16`: English no-index Features modernization preview, opt-in original Hero copy and internal capability investigation. Revert with `git revert e8ad9f16`; the regular `/features` implementation remains untouched.
+- The floating-control helper is also reused by the Features preview; revert any subsequent helper integration before reverting `66e5fb0e`.
+- Previews do not establish localization, SEO-content parity, provider compatibility or production readiness. See `FEATURES_MODERNIZATION_CAPABILITY_REVIEW.md` before any publication.
