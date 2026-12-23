@@ -1,0 +1,28 @@
+.od2.oc-section {
+  background: radial-gradient(ellipse at 8% 6%, #fbe1d4 0, transparent 45%), radial-gradient(ellipse at 95% 12%, #dad6fa 0, transparent 48%), linear-gradient(135deg, #f8f5f1, #dcebf6 58%, #fbe8d9);
+}
+.od2 .oc-intro { max-width: 1050px; }
+.od2 .oc-intro p { max-width: 730px; margin-inline: auto; }
+.od2 .oc-panel { align-items: stretch; box-shadow: 0 24px 65px rgba(40, 49, 83, .12), 0 5px 18px rgba(40, 49, 83, .05); }
+.od2 .oc-copy { justify-content: center; }
+.od2 .oc-stage { padding: 30px; background: #fff; }
+.od2 .oc-stage-inner { border-radius: 23px; overflow: hidden; }
+.od2 .oc-nav-item.active { box-shadow: 0 8px 25px rgba(40, 54, 90, .1); }
+.od2 .oc-nav-item.active::after { background: #fff; box-shadow: 0 3px 12px rgba(63, 83, 122, .18); }
+.od2 .oc-controls { gap: 6px; }
+.od2 .oc-controls button { border-color: transparent; background: #f7f9fb; width: 38px; height: 38px; }
+.od2 .oc-controls .oc-replay { width: auto; padding: 0 11px; }
+.od2 .muse-title strong, .od2 .muse-title b { font-weight: 650; letter-spacing: -.035em; }
+.od2 .muse-details p { color: #5d6b80; }
+.od2 .muse-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.od2 .muse-meta svg, .od2 .muse-success svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.od2 .muse-meta svg { color: #ed792a; }
+.od2 .muse-processing span svg { width: 22px; height: 22px; vertical-align: middle; }
+.od2 .muse-success { bottom: 1.5%; }
+@media (max-width: 1000px) { .od2 .oc-stage { padding: 22px; } }
+@media (max-width: 700px) {
+  .od2 .oc-stage { padding: 0 14px 14px; }
+  .od2 .oc-stage-inner { border-radius: 18px; }
+  .od2 .muse-success { bottom: 3%; }
+  .od2 .oc-copy { padding-bottom: 23px; }
+}
