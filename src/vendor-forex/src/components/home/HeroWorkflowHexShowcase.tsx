@@ -118,8 +118,8 @@ const mapNodesByLocale = (locale: AppLocale): WorkflowNode[] => {
   return workflowNodesEn.map((node) => ({ ...node, ...(labels[node.id] || {}) }));
 };
 
-const HeroWorkflowHexShowcase = ({ locale = 'en' }: { locale?: AppLocale }) => {
-  const workflowNodes = mapNodesByLocale(locale);
+const HeroWorkflowHexShowcase = ({ locale = 'en', accurateLabels = false }: { locale?: AppLocale; accurateLabels?: boolean }) => {
+  const workflowNodes = mapNodesByLocale(locale).map(node => !accurateLabels ? node : node.id === 'website-builder' ? { ...node, id: 'service-workflow' } : node.id === 'availability' ? { ...node, id: 'time-tracking', label: 'Time tracking', alt: 'Mobile time tracking preview' } : node);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 

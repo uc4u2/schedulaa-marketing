@@ -17,10 +17,12 @@ const categories = [
   { id: 'analytics-integrations', label: 'Analytics & integrations', title: 'A clearer view of your business.', copy: 'See useful information across your operations and connect the tools you already use.', items: ['Business, website and sales reporting', 'Google Calendar and Zapier', 'QuickBooks, Xero, Stripe and EasyPost'], href: '/en/platform', link: 'Explore connected workflows', visual: ['Your business', 'Insights in one place', 'Connected and ready'], tone: 'lilac' },
 ];
 
-export default function FeaturesModernPreview() {
-  return <main className="features-modern">
-    <Hero locale="en" featuresPreview />
-    <nav className="features-modern-nav" aria-label="Explore feature categories"><div>{categories.map(c => <a href={`#${c.id}`} key={c.id}>{c.label}</a>)}</div></nav>
+const shortLabels = ['AI & Automation', 'Website', 'Booking', 'Commerce', 'Payments', 'Team & HR', 'Payroll', 'Clients', 'Field Services', 'Analytics'];
+
+export default function FeaturesModernPreview({ refined = false }: { refined?: boolean }) {
+  return <main className={`features-modern ${refined ? 'features-refined' : ''}`}>
+    <Hero locale="en" featuresPreview featuresRefined={refined} />
+    <nav className="features-modern-nav" aria-label="Explore feature categories"><div>{categories.map((c, i) => <a href={`#${c.id}`} key={c.id}>{refined && <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx={i % 2 ? 5 : 3} stroke="currentColor" strokeWidth="1.6"/><path d={i % 3 === 0 ? 'M8 12h8M12 8v8' : i % 3 === 1 ? 'M8 9h8M8 13h8M8 17h5' : 'M7 15l3-4 3 2 4-5'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>}{refined ? shortLabels[i] : c.label}</a>)}</div></nav>
     <section className="features-modern-intro"><p>ONE CONNECTED PLATFORM</p><h2>Everything works better together.</h2><span>From the first visit to the work behind the scenes, explore the tools that help your business move forward.</span></section>
     <B2Showcase />
     <div className="features-modern-categories">{categories.map((c, index) => <section id={c.id} key={c.id} className={`features-modern-row ${index % 2 ? 'reverse' : ''}`}>

@@ -11,6 +11,7 @@ type HeroProps = {
   locale?: AppLocale;
   previewCopy?: boolean;
   featuresPreview?: boolean;
+  featuresRefined?: boolean;
 };
 
 type HeroFeatureItem = { id: number; text: string };
@@ -100,7 +101,7 @@ const featureItemsByLocale: Record<string, HeroFeatureItem[]> = {
   ],
 };
 
-const Hero = ({ source, locale = 'en', previewCopy = false, featuresPreview = false }: HeroProps) => {
+const Hero = ({ source, locale = 'en', previewCopy = false, featuresPreview = false, featuresRefined = false }: HeroProps) => {
   const returnTo = marketingReturnTo(locale, featuresPreview ? '/features' : '/');
   const hero = source?.hero || {};
   const heroCopy = featuresPreview ? {
@@ -206,7 +207,7 @@ const Hero = ({ source, locale = 'en', previewCopy = false, featuresPreview = fa
           </div>
           <RevealAnimation delay={0.8} instant paintImmediately>
             <div className="pt-2 sm:pt-3 xl:pt-0">
-              <HeroWorkflowHexShowcase locale={locale} />
+              <HeroWorkflowHexShowcase locale={locale} accurateLabels={featuresRefined} />
             </div>
           </RevealAnimation>
         </div>
