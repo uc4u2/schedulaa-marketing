@@ -128,7 +128,7 @@ const Hero = ({ source, locale = 'en', previewCopy = false }: HeroProps) => {
         <div className="grid items-center gap-7 md:gap-8 xl:grid-cols-[minmax(0,560px)_minmax(0,740px)] xl:justify-between xl:gap-16">
           <div className="space-y-4 text-center md:space-y-4 xl:space-y-4 xl:pt-1 xl:text-left">
             <RevealAnimation delay={0.1} instant paintImmediately>
-              <h1 className="mx-auto max-w-[320px] text-center text-[clamp(30px,8.7vw,42px)] leading-[1.02] tracking-[-0.04em] sm:max-w-[420px] sm:text-[clamp(36px,7.2vw,50px)] md:max-w-[620px] md:text-[clamp(42px,6vw,56px)] xl:mx-0 xl:max-w-[560px] xl:text-[clamp(48px,3.7vw,60px)]">
+              <h1 className={`mx-auto max-w-[320px] text-center text-[clamp(30px,8.7vw,42px)] leading-[1.02] tracking-[-0.04em] sm:max-w-[420px] sm:text-[clamp(36px,7.2vw,50px)] md:max-w-[620px] md:text-[clamp(42px,6vw,56px)] xl:mx-0 xl:max-w-[560px] xl:text-[clamp(48px,3.7vw,60px)] ${previewCopy ? 'xl:text-left' : ''}`}>
                 {isEnglishHero ? (
                   <>
                     <span className="block whitespace-nowrap text-white">Websites, booking,</span>
@@ -148,7 +148,7 @@ const Hero = ({ source, locale = 'en', previewCopy = false }: HeroProps) => {
               </h1>
             </RevealAnimation>
             <RevealAnimation delay={0.2} instant paintImmediately>
-              <p className="text-accent/60 mx-auto max-w-[310px] text-sm leading-6 sm:max-w-[430px] sm:text-base sm:leading-7 md:max-w-[600px] xl:mx-0 xl:max-w-[500px]">
+              <p className={`${previewCopy ? 'text-white/90' : 'text-accent/60'} mx-auto max-w-[310px] text-sm leading-6 sm:max-w-[430px] sm:text-base sm:leading-7 md:max-w-[600px] xl:mx-0 xl:max-w-[500px]`}>
                 {heroCopy.subtitle || hero.subtitle || heroCopyByLocale.en.subtitle}
               </p>
             </RevealAnimation>
@@ -161,7 +161,7 @@ const Hero = ({ source, locale = 'en', previewCopy = false }: HeroProps) => {
                         <path d="M4.81661 7.25605L10.2491 1.92144C10.5836 1.5959 10.5836 1.0697 10.2491 0.744158C9.91446 0.418614 9.37363 0.418614 9.03904 0.744158L4.2116 5.49012L1.96096 3.28807C1.62636 2.96253 1.08554 2.96253 0.750945 3.28807C0.416352 3.61362 0.416352 4.13982 0.750945 4.46536L3.6066 7.25605C3.77347 7.41841 3.99253 7.5 4.2116 7.5C4.43067 7.5 4.64974 7.41841 4.81661 7.25605Z" fill="white" />
                       </svg>
                     </span>
-                    <span className="text-accent/60 text-tagline-2 max-w-[280px] sm:max-w-none">{item.text}</span>
+                    <span className={`${previewCopy ? 'text-white/90' : 'text-accent/60'} text-tagline-2 max-w-[280px] sm:max-w-none`}>{item.text}</span>
                   </li>
                 </RevealAnimation>
               ))}

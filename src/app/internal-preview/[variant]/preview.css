@@ -459,6 +459,14 @@
   .pv-table-row {
     gap: 3px;
   }
+  .pv-table-head,
+  .pv-table-row {
+    grid-template-columns: 1.45fr repeat(2, 1fr);
+  }
+  .pv-table-head > :nth-child(4),
+  .pv-table-row > :nth-child(4) {
+    display: none;
+  }
   .pv-person {
     gap: 4px;
   }
