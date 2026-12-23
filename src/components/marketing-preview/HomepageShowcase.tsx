@@ -266,6 +266,13 @@ function TeamScene() {
   );
 }
 
+// Add future approved scenes to this registry and the ordered scene list.
+const sceneComponents: Record<Scene, typeof AssistantScene> = {
+  assistant: AssistantScene,
+  booking: BookingScene,
+  team: TeamScene,
+};
+
 export default function HomepageShowcase() {
   const [selected, setSelected] = useState<Scene>("assistant");
   const [visible, setVisible] = useState(false);
@@ -276,6 +283,7 @@ export default function HomepageShowcase() {
   const touchStart = useRef<number | null>(null);
   const index = scenes.findIndex((scene) => scene.id === selected);
   const current = scenes[index];
+  const CurrentScene = sceneComponents[selected];
   const select = useCallback((next: number) => {
     setPaused(false);
     setSelected(scenes[(next + scenes.length) % scenes.length].id);
@@ -424,13 +432,7 @@ export default function HomepageShowcase() {
             </div>
             <div className="oc-stage" ref={stage}>
               <div className="oc-stage-inner" key={`${selected}-${run}`}>
-                {selected === "assistant" ? (
-                  <AssistantScene />
-                ) : selected === "booking" ? (
-                  <BookingScene />
-                ) : (
-                  <TeamScene />
-                )}
+                <CurrentScene />
               </div>
             </div>
           </div>
