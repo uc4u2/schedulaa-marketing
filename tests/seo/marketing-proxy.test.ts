@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { NextRequest } from 'next/server';
+import { proxy } from '../../src/proxy';
+
+test('production never exposes internal previews even if the preview flag is enabled', () => {
+  const previous = process.env.MARKETING_INTERNAL_PREVIEW;
+  process.env.MARKETING_INTERNAL_PREVIEW = '1';
+  try {
+    const response = proxy(new NextRequest('https://www.schedulaa.com/en/internal-preview/homepage-b2'));
+    assert.equal(response.status, 404);
+    assert.match(response.headers.get('x-robots-tag') || '', /noindex/);
+  } finally {
+    if (previous === undefined) { delete process.env.MARKETING_INTERNAL_PREVIEW; }
+    else { process.env.MARKETING_INTERNAL_PREVIEW = previous; }
+  }
+});
+
+test('staging application pages carry noindex without changing production headers', () => {
+  const staging = proxy(new NextRequest('https://schedulaa-marketing-staging.onrender.com/en'));
+  const production = proxy(new NextRequest('https://www.schedulaa.com/en'));
+  assert.match(staging.headers.get('x-robots-tag') || '', /noindex/);
+  assert.equal(production.headers.get('x-robots-tag'), null);
+});

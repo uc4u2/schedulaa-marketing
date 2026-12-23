@@ -214,7 +214,7 @@ export default function FeatureStyleContentPage({
             <div className="space-y-3 text-center">
               {hero.badge ? <span className="badge badge-green">{hero.badge}</span> : null}
               <h1 className="mx-auto max-w-[980px]">{hero.title}</h1>
-              {hero.subtitle ? <p className="mx-auto max-w-[860px]">{hero.subtitle}</p> : null}
+              {hero.subtitle ? <p className="mx-auto max-w-[860px] text-secondary/80 dark:text-accent/80">{hero.subtitle}</p> : null}
             </div>
           </AnimatedSection>
 

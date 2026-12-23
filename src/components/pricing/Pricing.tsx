@@ -255,12 +255,12 @@ const Pricing = ({ locale: pageLocale }: { locale?: AppLocale }) => {
               {plan.badge ? <span className="badge badge-cyan mb-3">{plan.badge}</span> : null}
               <h2 className="text-heading-4 mb-2">{plan.name}</h2>
               <p className="mb-2 text-heading-5">{plan.price}</p>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary/60 dark:text-accent/60">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary/80 dark:text-accent/80">
                 {PUBLIC_BILLING_DISPLAY[billingInterval][plan.key as keyof typeof PUBLIC_BILLING_DISPLAY.monthly]
                   ?.note || ''}
               </p>
               <p className="mb-3 text-sm font-semibold text-secondary/70 dark:text-accent/70">{plan.positioning}</p>
-              <p className="mb-3">{plan.description}</p>
+              <p className="mb-3 text-secondary/80 dark:text-accent/80">{plan.description}</p>
               <p className="mb-5 text-tagline-2 text-secondary/70 dark:text-accent/70">{plan.trialNote}</p>
               <>
                 <a
