@@ -1,3 +1,73 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+const START_TIME = 0.5; // Skip the source video's empty opening frames.
+
+/** The supplied Muse website edit; the social edit and editable source stay offline. */
 export default function CommerceVisual() {
-  return <div className="commerce-visual" role="img" aria-label="Illustration of preparing a product order for shipping"><div className="commerce-order"><span>ORDER #1048</span><strong>Ready to fulfill</strong><div className="commerce-product"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="13" y="9" width="22" height="31" rx="6" fill="#d59d73"/><path d="M19 9V5h10v4M17 24h14" stroke="#80573b" strokeWidth="2"/></svg><div><b>Botanical body oil</b><small>1 item · $32.00</small></div></div><div className="commerce-line"><span>Shipping</span><b>Rate selected</b></div><div className="commerce-label">✓ &nbsp; Shipping label ready</div></div><div className="commerce-inventory">Inventory <b>In stock</b></div></div>;
+  const frameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [reduced, setReduced] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [requested, setRequested] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => { setReduced(media.matches); if (media.matches) { setRequested(false); } };
+    const updateVisibility = () => setHidden(document.hidden);
+    updateMotion();
+    updateVisibility();
+    media.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', updateVisibility);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
+    if (frameRef.current) { observer.observe(frameRef.current); }
+    return () => {
+      media.removeEventListener('change', updateMotion);
+      document.removeEventListener('visibilitychange', updateVisibility);
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) { return; }
+    if (visible && !hidden && !paused && (!reduced || requested)) {
+      void video.play().catch(() => setPaused(true));
+    } else {
+      video.pause();
+    }
+  }, [visible, hidden, paused, reduced, requested]);
+
+  const isPaused = paused || (reduced && !requested);
+  return (
+    <div ref={frameRef} className="commerce-muse" role="group" aria-label="Illustration: an order is placed, stock updates, and a shipping label is prepared for a botanical body oil.">
+      <video
+        ref={videoRef}
+        className={ready ? 'commerce-muse-video is-ready' : 'commerce-muse-video'}
+        src="/images/marketing/commerce/commerce-website.mp4"
+        poster="/images/marketing/commerce/commerce-poster.webp"
+        muted
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        onLoadedMetadata={(event) => { event.currentTarget.currentTime = START_TIME; }}
+        onSeeked={() => setReady(true)}
+        onEnded={(event) => {
+          const video = event.currentTarget;
+          setReady(false);
+          video.currentTime = START_TIME;
+          if (visible && !hidden && !paused && (!reduced || requested)) { void video.play().catch(() => setPaused(true)); }
+        }}
+      />
+      <button type="button" className="commerce-muse-control" aria-label={isPaused ? 'Play commerce animation' : 'Pause commerce animation'} onClick={() => {
+        if (isPaused) { setRequested(reduced); setPaused(false); } else { setPaused(true); }
+      }}>
+        <span aria-hidden="true">{isPaused ? '▶' : 'Ⅱ'}</span>
+      </button>
+    </div>
+  );
 }

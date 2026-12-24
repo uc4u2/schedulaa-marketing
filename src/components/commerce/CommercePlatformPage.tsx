@@ -12,6 +12,8 @@ import StaggerGrid from '@/components/shared/motion/StaggerGrid';
 import { AppLocale, withLocalePath } from '@/utils/locale';
 import CommerceVisual from '@/components/marketing/CommerceVisual';
 import '@/components/marketing/commerce-visual.css';
+import { buildAppUrl, marketingReturnTo } from '@/utils/appLinks';
+import TrackedLink from '@/components/shared/TrackedLink';
 
 type CommercePlatformPageProps = {
   locale: AppLocale;
@@ -46,27 +48,27 @@ export default function CommercePlatformPage({ locale }: CommercePlatformPagePro
         {JSON.stringify(faqSchema)}
       </Script>
       <AnimatedSection>
-        <section className="premium-card rounded-[24px] p-8 dark:border-stroke-7 dark:bg-background-8 md:p-12">
+        <section className="premium-card rounded-[24px] p-8 dark:border-stroke-7 dark:bg-background-8 md:p-12" style={locale === 'en' ? { background: 'radial-gradient(circle at 80% 10%, #fbe5d6 0, transparent 45%), linear-gradient(125deg, #fffdf7, #fff5e9)' } : undefined}>
           <div className={locale === 'en' ? 'grid items-center gap-8 lg:grid-cols-2' : ''}><div>
           <p className="badge badge-yellow-v2">{copy.hero.badge}</p>
-          <h1 className="mt-5 max-w-[860px]">
-            {copy.hero.title}
+          <h1 className={locale === 'en' ? 'mt-5 max-w-[860px] text-[clamp(2.7rem,4vw,3.6rem)] leading-[1.1]' : 'mt-5 max-w-[860px]'}>
+            {locale === 'en' ? <>Sell products.<br/>Grow your business.</> : copy.hero.title}
           </h1>
           <p className="mt-4 max-w-[920px] text-tagline-1 text-secondary/70 dark:text-accent/70">
-            {copy.hero.description}
+            {locale === 'en' ? 'Sell physical and digital products alongside your services. Manage inventory, orders and shipping from one connected platform.' : copy.hero.description}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
+            {locale === 'en' ? <TrackedLink href={buildAppUrl('/register', { returnTo: marketingReturnTo(locale, '/commerce') })} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#cbfa68] px-7 font-semibold text-[#14243a] transition hover:bg-[#bceb58]" eventName="Lead" eventParams={{ content_name: 'Commerce Start Free', page_path: '/commerce' }} analyticsCta={{ name: 'start_free', pagePath: '/commerce', placement: 'hero' }}>Start Free</TrackedLink> : <Link
               href={withLocalePath('/pricing', locale)}
               className="btn btn-primary btn-md min-w-[160px] justify-center px-6 hover:btn-secondary dark:hover:btn-accent"
             >
               {copy.hero.pricing}
-            </Link>
+            </Link>}
             <Link
               href={withLocalePath('/demo', locale)}
-              className="btn btn-primary-v2 btn-md min-w-[170px] justify-center px-6 dark:btn-transparent"
+              className={locale === 'en' ? 'inline-flex min-h-[52px] items-center justify-center rounded-full border border-slate-300 bg-white px-7 font-semibold text-[#14243a] transition hover:bg-slate-50' : 'btn btn-primary-v2 btn-md min-w-[170px] justify-center px-6 dark:btn-transparent'}
             >
-              {copy.hero.demo}
+              {locale === 'en' ? 'Book a Demo' : copy.hero.demo}
             </Link>
           </div>
           </div>{locale === 'en' && <CommerceVisual />}</div>

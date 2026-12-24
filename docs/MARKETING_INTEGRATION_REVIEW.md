@@ -1,5 +1,13 @@
 # Selected marketing integration: local review
 
+## Phase 3 visual refinements (candidate)
+
+Production baseline: `5d753b7792d434515cdabd0f75e54caa591d8bdc`, preserved by local tag `marketing-before-visual-refinement-20261223`. The English homepage customer journey uses four fixed-height stages, a 4.5-second visibility-aware rotation and a separate pause control. Its client illustration intentionally labels appointment payments, not combined cross-product lifetime value. The editorial carousel advances every five seconds with reduced-motion, visibility and interaction safeguards. The product menu retains the original destinations and adds compact four-column grouping; Escape returns focus to its trigger. The English Commerce hero retains the detailed checkout and shipping boundaries below the hero. Paid external-assistant plan claims remain gated by the separate entitlement release.
+
+The Commerce hero uses the supplied 6.5-second Muse website edit (1,664,528 bytes) and its 105,614-byte poster. Its original editable 1600×1000 source uses a 13-second imperative timeline and remains outside the repository along with the social edit. The poster displays immediately and playback skips the empty opening, suspends offscreen or in hidden tabs, respects reduced motion and exposes an explicit pause control. Existing product-order and EasyPost documentation confirms tracked inventory, checkout, shipping rates and manager-initiated label creation; the animation does not represent automatic shipment. The animation is not duplicated on the Features page, keeping its first-load weight focused on the Commerce route. Restore the previous Commerce implementation by reverting the focused Commerce commit after checking dependent changes.
+
+These changes affect marketing presentation only. Existing five-scene hero timing, application billing, tenant data and payment behavior are unchanged. Roll back the Phase 3 commits in reverse dependency order or redeploy the verified prior marketing revision; check current `main` and auto-deploy state before any rollback.
+
 The candidate integrates the selected English homepage, Features landing page and AI Assistant page locally. No deploy or application/backend change is included. The pre-integration marketing branch head is `26fba0a1`; the production backup tag remains `marketing-before-ai-repositioning-20261223`. `/en/internal-preview/homepage-b2-premium` and `/en/internal-preview/features-refined` remain available when `MARKETING_INTERNAL_PREVIEW=1`. Disabled preview paths are rejected before streaming with a 404 and `X-Robots-Tag`.
 
 ## Playback evidence
