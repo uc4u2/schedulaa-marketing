@@ -17,5 +17,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BusinessFinancePage() {
   const locale = await getServerLocale();
-  return <BusinessFinanceLandingPage>{locale === 'en' && <section className="main-container pb-20" aria-label="Estimate and payment illustration"><div className="mx-auto max-w-3xl"><WorkflowVisual scene="payments" /></div></section>}</BusinessFinanceLandingPage>;
+  return <BusinessFinanceLandingPage locale={locale}>{locale === 'en' && <section className="main-container pb-20" aria-label="Estimate and payment illustration"><div className="mx-auto max-w-3xl"><WorkflowVisual scene="payments" /></div></section>}</BusinessFinanceLandingPage>;
 }

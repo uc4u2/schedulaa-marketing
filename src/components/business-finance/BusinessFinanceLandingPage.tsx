@@ -6,14 +6,13 @@ import DispatchVisual from '@/components/business-finance/DispatchVisual';
 import { getBusinessFinanceCopy } from '@/components/business-finance/localeCopy';
 import { getTutorialModule } from '@/data/tutorials/tutorialCatalog';
 import { buildAppUrl, marketingReturnTo } from '@/utils/appLinks';
-import { detectLocaleFromPath, withLocalePath } from '@/utils/locale';
+import { type AppLocale, withLocalePath } from '@/utils/locale';
 import invoiceDetailImg from '@public/images/marketing/booking-checkout-invoice-detail.png';
 import dispatchWorkOrdersImg from '@public/images/marketing/hvac-555.png';
 import paymentCollectionImg from '@public/images/marketing/showcase/payment-collection.png';
 import serviceManagementImg from '@public/images/marketing/showcase/service-management.png';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 
 const BOOK_DEMO_URL =
   process.env.NEXT_PUBLIC_BOOK_DEMO_URL ||
@@ -54,9 +53,7 @@ function BulletList({ items, dark = false }: { items: string[]; dark?: boolean }
   );
 }
 
-export default function BusinessFinanceLandingPage({ children }: { children?: React.ReactNode }) {
-  const pathname = usePathname() || '/';
-  const locale = detectLocaleFromPath(pathname);
+export default function BusinessFinanceLandingPage({ children, locale }: { children?: React.ReactNode; locale: AppLocale }) {
   const returnTo = marketingReturnTo(locale, '/business-finance');
   const invoicesPageHref = withLocalePath('/business-finance/invoices', locale);
   const copy = getBusinessFinanceCopy(locale);
