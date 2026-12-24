@@ -15,7 +15,7 @@ export default function DispatchVisual() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) { return; }
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const updateMotion = () => setPaused(motion.matches);
@@ -35,7 +35,7 @@ export default function DispatchVisual() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) { return; }
     if (paused || hidden || !visible || failed) {
       video.pause();
       return;
@@ -43,7 +43,7 @@ export default function DispatchVisual() {
     video.muted = true;
     let current = true;
     void video.play().catch(() => {
-      if (current) setPaused(true);
+      if (current) { setPaused(true); }
     });
     return () => { current = false; };
   }, [paused, hidden, visible, failed]);

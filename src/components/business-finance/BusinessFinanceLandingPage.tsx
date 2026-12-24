@@ -22,7 +22,7 @@ const BOOK_DEMO_URL =
 const pageShell = 'mx-auto w-full max-w-[1640px] px-5 md:px-7 xl:px-10';
 
 function getYouTubeId(url?: string | null) {
-  if (!url) return '';
+  if (!url) { return ''; }
   try {
     const parsed = new URL(url);
     const host = parsed.hostname.toLowerCase();
