@@ -315,32 +315,33 @@ function MenuPanel({ open, links, locale, close, kind }: MenuPanelProps) {
   const t = useTranslations('navbar');
   const meta = kind === 'product' ? PRODUCT_MENU_META : RESOURCES_MENU_META;
   const footerHref = kind === 'product' ? '/features' : '/docs';
-  const footerLabel = kind === 'product' ? 'View all product surfaces' : 'View all resources';
+  const footerLabel = kind === 'product' ? 'Explore All Features' : 'View all resources';
   const groups = [
-    ['AI Assistant', ['ai-assistant']],
-    ['Website & Booking', ['website-builder', 'booking']],
-    ['Commerce & Shipping', ['commerce']],
-    ['Payments & Finance', ['business-finance-invoices', 'business-finance']],
-    ['Customers & Marketing', ['client-360', 'marketing']],
-    ['Team & Payroll', ['workforce', 'payroll', 'mobile-app', 'features']],
+    ['Build & Grow', ['website-builder', 'ai-assistant', 'marketing']],
+    ['Book & Manage', ['booking', 'client-360', 'mobile-app']],
+    ['Sell & Get Paid', ['commerce', 'business-finance-invoices', 'business-finance']],
+    ['Run Your Team', ['workforce', 'payroll']],
   ] as const;
+  const concise: Record<string, string> = {
+    'website-builder': 'Build a home for your business.', 'ai-assistant': 'Manage more simply by asking.', marketing: 'Reach and retain customers.', booking: 'Let customers book online.', 'client-360': 'Keep customer details together.', 'mobile-app': 'Work with your team on the go.', commerce: 'Sell products and ship orders.', 'business-finance-invoices': 'Create invoices and payment links.', 'business-finance': 'Connect jobs, billing and reports.', workforce: 'Plan shifts and track time.', payroll: 'Review hours and payroll.',
+  };
 
   const menuItem = (item: NavbarLinkItem) => (
     <Link key={item.href} href={withLocalePath(item.href, locale)} onClick={close}
-      className="group flex items-start gap-3 rounded-2xl border border-transparent px-3 py-3 transition hover:border-stroke-2 hover:bg-background-3/65 dark:hover:border-stroke-7 dark:hover:bg-background-7/80">
+      className="group flex items-start gap-3 rounded-2xl border border-transparent px-2 py-2.5 transition hover:border-stroke-2 hover:bg-background-3/65 dark:hover:border-stroke-7 dark:hover:bg-background-7/80">
       <span className={cn('mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl', meta[item.id]?.iconClassName || 'bg-slate-100 text-slate-700')}>{meta[item.id]?.icon}</span>
-      <span className="min-w-0"><span className="block text-base font-semibold leading-6 text-secondary dark:text-accent">{item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : item.id === 'client-360' ? 'Client 360' : t(item.labelKey)}</span><span className="mt-1 block text-sm leading-5 text-secondary/70 dark:text-accent/70">{meta[item.id]?.description || ''}</span></span>
+      <span className="min-w-0"><span className="block text-base font-semibold leading-6 text-secondary dark:text-accent">{item.id === 'ai-assistant' ? AI_ASSISTANT_LABELS[locale] : item.id === 'client-360' ? 'Client 360' : t(item.labelKey)}</span><span className="mt-1 block text-xs leading-5 text-secondary/75 dark:text-accent/70">{kind === 'product' && locale === 'en' ? concise[item.id] : meta[item.id]?.description || ''}</span></span>
     </Link>
   );
 
   return (
-    <div
+    <div id={`${kind}-menu`}
       className={cn(
-        'absolute left-1/2 top-full z-30 mt-3 w-[min(1080px,94vw)] -translate-x-1/2 overflow-hidden rounded-[28px] border border-stroke-2 bg-white/98 shadow-2xl backdrop-blur-xl dark:border-stroke-7 dark:bg-background-8/96',
+        'fixed left-1/2 top-[90px] z-30 w-[min(1150px,94vw)] -translate-x-1/2 overflow-hidden rounded-[28px] border border-stroke-2 bg-white shadow-2xl dark:border-stroke-7 dark:bg-background-8',
         open ? 'block' : 'hidden',
       )}
     >
-      {kind === 'product' && locale === 'en' ? <div className="grid max-h-[70vh] gap-3 overflow-y-auto p-5 md:grid-cols-2 xl:grid-cols-3">{groups.map(([title, ids]) => <div key={title}><p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-secondary/65">{title}</p>{links.filter((item) => (ids as readonly string[]).includes(item.id)).map(menuItem)}</div>)}</div> : <div className="grid max-h-[70vh] gap-2 overflow-y-auto p-4 md:grid-cols-2 xl:grid-cols-3">{links.map(menuItem)}</div>}
+      {kind === 'product' && locale === 'en' ? <div className="grid max-h-[calc(100vh-160px)] gap-3 overflow-y-auto p-5 md:grid-cols-2 lg:grid-cols-4">{groups.map(([title, ids]) => <div key={title}><p className="px-2 pb-2 text-xs font-bold uppercase tracking-wide text-secondary/70">{title}</p>{links.filter((item) => (ids as readonly string[]).includes(item.id)).map(menuItem)}</div>)}</div> : <div className="grid max-h-[calc(100vh-160px)] gap-2 overflow-y-auto p-4 md:grid-cols-2 xl:grid-cols-3">{links.map(menuItem)}</div>}
       <div className="border-t border-stroke-2 px-6 py-4 dark:border-stroke-7">
         <Link
           href={withLocalePath(footerHref, locale)}
@@ -404,11 +405,27 @@ const Navbar = () => {
   const [localeOpen, setLocaleOpen] = useState(false);
   const [localeSearch, setLocaleSearch] = useState('');
   const closeTimerRef = useRef<number | null>(null);
+  const productHoverOpened = useRef(false);
+  const resourcesHoverOpened = useRef(false);
+  const productTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const resourcesTriggerRef = useRef<HTMLButtonElement | null>(null);
   const localeMenuRef = useRef<HTMLDivElement | null>(null);
   const demoDialogRef = useRef<HTMLElement | null>(null);
   const demoCloseButtonRef = useRef<HTMLButtonElement | null>(null);
   const demoTriggerRef = useRef<HTMLButtonElement | null>(null);
   const demoFrameRef = useRef<HTMLIFrameElement | null>(null);
+
+  useEffect(() => {
+    if (!productOpen && !resourcesOpen) { return; }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') { return; }
+      event.preventDefault();
+      if (productOpen) { setProductOpen(false); productTriggerRef.current?.focus(); }
+      if (resourcesOpen) { setResourcesOpen(false); resourcesTriggerRef.current?.focus(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [productOpen, resourcesOpen]);
 
   useEffect(() => {
     if (!demoOpen) {
@@ -600,16 +617,23 @@ const Navbar = () => {
               onMouseEnter={() => {
                 clearCloseTimer();
                 setResourcesOpen(false);
+                if (!productOpen) { productHoverOpened.current = true; }
                 setProductOpen(true);
               }}
-              onMouseLeave={() => scheduleClose('product')}
+              onMouseLeave={(event) => { productHoverOpened.current = false; if (!event.currentTarget.contains(document.activeElement)) { scheduleClose('product'); } }}
+              onFocusCapture={clearCloseTimer}
+              onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) { scheduleClose('product'); } }}
             >
               <button
                 type="button"
+                ref={productTriggerRef}
+                aria-expanded={productOpen}
+                aria-controls="product-menu"
                 className="text-tagline-1 text-secondary/70 hover:text-secondary dark:text-accent/70 dark:hover:text-accent group flex items-center gap-1 rounded-full border border-transparent px-4 py-2.5 font-medium transition-all duration-200 hover:bg-slate-100/80 dark:hover:bg-background-7"
                 onClick={() => {
                   setResourcesOpen(false);
-                  setProductOpen((p) => !p);
+                  if (productHoverOpened.current) { productHoverOpened.current = false; setProductOpen(true); }
+                  else { setProductOpen((p) => !p); }
                 }}
               >
                 <span>{t('product')}</span>
@@ -628,16 +652,23 @@ const Navbar = () => {
               onMouseEnter={() => {
                 clearCloseTimer();
                 setProductOpen(false);
+                if (!resourcesOpen) { resourcesHoverOpened.current = true; }
                 setResourcesOpen(true);
               }}
-              onMouseLeave={() => scheduleClose('resources')}
+              onMouseLeave={(event) => { resourcesHoverOpened.current = false; if (!event.currentTarget.contains(document.activeElement)) { scheduleClose('resources'); } }}
+              onFocusCapture={clearCloseTimer}
+              onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) { scheduleClose('resources'); } }}
             >
               <button
                 type="button"
+                ref={resourcesTriggerRef}
+                aria-expanded={resourcesOpen}
+                aria-controls="resources-menu"
                 className="text-tagline-1 text-secondary/70 hover:text-secondary dark:text-accent/70 dark:hover:text-accent group flex items-center gap-1 rounded-full border border-transparent px-4 py-2.5 font-medium transition-all duration-200 hover:bg-slate-100/80 dark:hover:bg-background-7"
                 onClick={() => {
                   setProductOpen(false);
-                  setResourcesOpen((p) => !p);
+                  if (resourcesHoverOpened.current) { resourcesHoverOpened.current = false; setResourcesOpen(true); }
+                  else { setResourcesOpen((p) => !p); }
                 }}
               >
                 <span>{t('resources')}</span>
