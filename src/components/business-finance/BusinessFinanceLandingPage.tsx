@@ -2,6 +2,7 @@
 
 import AnimatedSection from '@/components/shared/motion/AnimatedSection';
 import YouTubeFacade from '@/components/shared/media/YouTubeFacade';
+import DispatchVisual from '@/components/business-finance/DispatchVisual';
 import { getBusinessFinanceCopy } from '@/components/business-finance/localeCopy';
 import { getTutorialModule } from '@/data/tutorials/tutorialCatalog';
 import { buildAppUrl, marketingReturnTo } from '@/utils/appLinks';
@@ -234,24 +235,30 @@ export default function BusinessFinanceLandingPage({ children }: { children?: Re
           <AnimatedSection>
             <article className="overflow-hidden rounded-[32px] border border-[#d9e4f5] bg-white p-6 shadow-[0_24px_64px_rgba(15,23,42,0.08)] dark:border-stroke-7 dark:bg-background-8 md:p-8 lg:p-10">
               <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-                <div className="rounded-[24px] border border-[#e1e9f5] bg-[#f7fbff] p-4 dark:border-white/10 dark:bg-white/[0.03]">
-                  <div className="rounded-[20px] border border-[#d8e5f7] bg-white p-3 dark:border-white/10 dark:bg-[#0f1727]">
-                    <Image
-                      src={dispatchWorkOrdersImg}
-                      alt="Schedulaa dispatch, work order, and field workflow"
-                      className="h-auto w-full rounded-[14px] object-contain"
-                    />
+                {locale === 'en' ? (
+                  <DispatchVisual />
+                ) : (
+                  <div className="rounded-[24px] border border-[#e1e9f5] bg-[#f7fbff] p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                    <div className="rounded-[20px] border border-[#d8e5f7] bg-white p-3 dark:border-white/10 dark:bg-[#0f1727]">
+                      <Image
+                        src={dispatchWorkOrdersImg}
+                        alt="Schedulaa dispatch, work order, and field workflow"
+                        className="h-auto w-full rounded-[14px] object-contain"
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
                 <div className="space-y-5">
                   <span className="inline-flex rounded-full border border-[#bfeaf0] bg-[#e5f9fb] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#17697a] dark:border-white/10 dark:bg-white/8 dark:text-white/72">
                     Jobs + review
                   </span>
                   <h2 className="max-w-[560px] text-heading-3 text-secondary dark:text-white">
-                    Turn approved work into jobs, field updates, and manager review.
+                    {locale === 'en' ? 'From dispatch to done.' : 'Turn approved work into jobs, field updates, and manager review.'}
                   </h2>
                   <p className="max-w-[560px] text-[15px] leading-7 text-secondary/74 dark:text-accent/72">
-                    Keep dispatch, assignments, planned materials, and close-out tied to one live job instead of rebuilding context later.
+                    {locale === 'en'
+                      ? 'Assign the job, share instructions with your field team, and review the completed work order in one place.'
+                      : 'Keep dispatch, assignments, planned materials, and close-out tied to one live job instead of rebuilding context later.'}
                   </p>
                   <BulletList items={jobsAndReviewBullets} />
                 </div>
