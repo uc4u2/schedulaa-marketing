@@ -44,7 +44,7 @@ export default function CommerceVisual() {
 
   const isPaused = paused || (reduced && !requested);
   return (
-    <div ref={frameRef} className="commerce-muse" role="group" aria-label="Illustration: an order is placed, stock updates, and a shipping label is prepared for a botanical body oil.">
+    <div className="commerce-muse-wrap"><div ref={frameRef} className="commerce-muse" role="group" aria-label="Illustration: an order is placed, stock updates, and a shipping label is prepared for a botanical body oil.">
       <video
         ref={videoRef}
         className={ready ? 'commerce-muse-video is-ready' : 'commerce-muse-video'}
@@ -68,6 +68,6 @@ export default function CommerceVisual() {
       }}>
         <span aria-hidden="true">{isPaused ? '▶' : 'Ⅱ'}</span>
       </button>
-    </div>
+    </div><p className="commerce-muse-caption"><strong>Botanical Body Oil · $32</strong><br />Order confirmed · Inventory updated · Label prepared</p></div>
   );
 }

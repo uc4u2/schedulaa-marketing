@@ -3,4 +3,6 @@
 .commerce-muse-video.is-ready{opacity:1}
 .commerce-muse-control{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffffaa;border-radius:50%;background:#271829d9;color:#fff;font-size:14px;cursor:pointer}
 .commerce-muse-control:hover,.commerce-muse-control:focus-visible{background:#271829;outline:2px solid white;outline-offset:2px}
+.commerce-muse-caption{display:none}
+@media(max-width:600px){.commerce-muse-caption{display:block;margin:12px 2px 0;color:#513a43;font-size:13px;line-height:1.5}.commerce-muse-caption strong{color:#42233f}}
 @media(prefers-reduced-motion:reduce){.commerce-muse-video{transition:none}}
