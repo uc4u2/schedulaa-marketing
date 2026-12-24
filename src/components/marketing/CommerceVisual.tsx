@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 
 const START_TIME = 0.5; // Skip the source video's empty opening frames.
 
@@ -45,11 +46,11 @@ export default function CommerceVisual() {
   const isPaused = paused || (reduced && !requested);
   return (
     <div className="commerce-muse-wrap"><div ref={frameRef} className="commerce-muse" role="group" aria-label="Illustration: an order is placed, stock updates, and a shipping label is prepared for a botanical body oil.">
+      <Image className="commerce-muse-poster" src="/images/marketing/commerce/commerce-poster.webp" alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" />
       <video
         ref={videoRef}
         className={ready ? 'commerce-muse-video is-ready' : 'commerce-muse-video'}
         src="/images/marketing/commerce/commerce-website.mp4"
-        poster="/images/marketing/commerce/commerce-poster.webp"
         muted
         playsInline
         preload="none"

@@ -1,5 +1,6 @@
-.commerce-muse{position:relative;isolation:isolate;width:100%;aspect-ratio:8/5;overflow:hidden;border-radius:22px;background:#6e3550 url('/images/marketing/commerce/commerce-poster.webp') center/cover no-repeat;box-shadow:0 20px 50px #52253c24}
-.commerce-muse-video{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s ease}
+.commerce-muse{position:relative;isolation:isolate;width:100%;aspect-ratio:8/5;overflow:hidden;border-radius:22px;background:#6e3550;box-shadow:0 20px 50px #52253c24}
+.commerce-muse-poster{object-fit:cover}
+.commerce-muse-video{position:relative;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s ease}
 .commerce-muse-video.is-ready{opacity:1}
 .commerce-muse-control{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffffaa;border-radius:50%;background:#271829d9;color:#fff;font-size:14px;cursor:pointer}
 .commerce-muse-control:hover,.commerce-muse-control:focus-visible{background:#271829;outline:2px solid white;outline-offset:2px}
