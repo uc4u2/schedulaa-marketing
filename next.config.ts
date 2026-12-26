@@ -12,6 +12,12 @@ const STAGING_BUILD = process.env.RENDER_SERVICE_NAME === 'schedulaa-marketing-s
   process.env.RENDER_EXTERNAL_HOSTNAME === 'schedulaa-marketing-staging.onrender.com';
 
 const nextConfig: NextConfig = {
+  // Keep native image work within the single marketing instance's memory budget.
+  experimental: {
+    imgOptConcurrency: 1,
+    imgOptSequentialRead: true,
+  },
+  cacheMaxMemorySize: 8 * 1024 * 1024,
   // A build-time, non-secret allowlist: an accidentally enabled runtime flag
   // must not expose internal previews on the production service.
   env: { NEXT_PUBLIC_MARKETING_PREVIEW_BUILD_ALLOWED: STAGING_BUILD ? '1' : '0' },

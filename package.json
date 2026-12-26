@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "MALLOC_ARENA_MAX=2 UV_THREADPOOL_SIZE=2 next start",
     "seo:runtime-audit": "node scripts/seo-runtime-audit.mjs",
     "seo:canonical-audit": "node scripts/seo-canonical-audit.mjs",
     "test:seo": "node --import tsx --test tests/seo/*.test.ts",
